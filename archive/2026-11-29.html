@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:type" content="article">
+<meta property="og:title" content="KSAIKM 일일 학술 브리핑 · 2026.11.29">
+<meta property="og:description" content="오늘의 대표논문 · 난징중의약대 부속 중서의결합병원 초음파과 등 다기관 연구진이 림프구성 갑상선염(LT)이 동반되어 초음파 판독이 까다로운 갑상선 결절 환자 640명(훈련 411, 외부테스트 162, 전향적 검증 67)을 대상으로 양… (외 3편)">
+
+<meta name="description" content="한의인공지능학회 KSAIKM 일일 학술 브리핑: 한의학 × 인공지능 최신 임상 연구 동향">
+<title>KSAIKM 일일 학술 브리핑</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Layout: ksaikm.kr과 같은 문법. 남색 상단 띠 → 초록 영문 소제목 + 가운데 정렬 제목 → 20px 둥근 흰 카드(번호·제목·영문 부제·설명) → 초록 알약 버튼 */
+:root {
+  --primary: #0A2463;
+  --secondary: #1e3a8a;
+  --accent: #10b981;
+  --accent-ink: #0b7a56;
+  --gray: #64748b;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --line: #e2e8f0;
+  --result-bg: #f0f9f5;
+  --hero-from: #0A2463;
+  --hero-to: #3b2a6b;
+  --on-accent: #ffffff;
+  --font: "Noto Sans KR", Roboto, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --primary: #e4ebff; --secondary: #b6c6f5; --accent: #34d399; --accent-ink: #34d399; --gray: #9aa9c2;
+    --bg: #0a1330; --surface: #101c44; --line: #22305f; --result-bg: #0f2a3a; --hero-from: #0A2463; --hero-to: #2a1f55; --on-accent: #062b1e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --primary: #e4ebff; --secondary: #b6c6f5; --accent: #34d399; --accent-ink: #34d399; --gray: #9aa9c2;
+  --bg: #0a1330; --surface: #101c44; --line: #22305f; --result-bg: #0f2a3a; --hero-from: #0A2463; --hero-to: #2a1f55; --on-accent: #062b1e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--primary); font-family: var(--font); font-size: 16px; line-height: 1.65; word-break: keep-all; overflow-wrap: anywhere; }
+.inner { max-width: 680px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.bar { background: var(--surface); border-bottom: 1px solid var(--line); }
+.bar .inner { padding-block: 14px; display: flex; align-items: baseline; gap: 10px; }
+.logo { font-weight: 700; font-size: 20px; letter-spacing: -.01em; color: var(--primary); }
+.logo-sub { font-size: 12.5px; color: var(--gray); border-left: 1px solid var(--line); padding-left: 10px; }
+.hero { background: linear-gradient(135deg, var(--hero-from), var(--hero-to)); color: #fff; text-align: center; }
+.hero .inner { padding-block: 48px 52px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.hero .eyebrow { color: #6ee7b7; }
+.eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent-ink); }
+.hero h1 { margin: 0; font-size: clamp(26px, 7.2vw, 38px); line-height: 1.35; font-weight: 700; text-wrap: balance; }
+.hero p { margin: 4px 0 0; font-size: 15px; color: #d6defa; max-width: 34em; }
+.stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+.stats span { font-size: 13.5px; border: 1px solid rgba(255,255,255,.45); border-radius: 30px; padding: 5px 14px; color: #fff; }
+.stats b { font-weight: 700; color: #6ee7b7; }
+.section .inner { padding-block: 40px 56px; display: flex; flex-direction: column; gap: 14px; }
+.head { text-align: center; display: flex; flex-direction: column; gap: 4px; padding-bottom: 10px; }
+.head h2 { margin: 0; font-size: 26px; line-height: 1.35; font-weight: 700; color: var(--primary); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 26px 22px 24px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.num { font-size: 13px; font-weight: 700; color: var(--accent-ink); letter-spacing: .5px; }
+.card h3 { margin: -8px 0 0; font-size: 19px; line-height: 1.4; font-weight: 700; color: var(--primary); }
+.en { margin: -6px 0 0; font-size: 13.5px; font-weight: 500; color: var(--gray); line-height: 1.55; }
+.src { margin: -6px 0 0; font-size: 13px; color: var(--gray); }
+.result { background: var(--result-bg); border-radius: 14px; padding: 13px 16px; display: flex; flex-direction: column; gap: 3px; }
+.label { font-size: 12.5px; font-weight: 700; color: var(--accent-ink); letter-spacing: .3px; }
+.result p { margin: 0; font-size: 16px; font-weight: 500; color: var(--primary); }
+mark { background: transparent; color: var(--accent-ink); font-weight: 700; }
+dl { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+dl > div { display: grid; grid-template-columns: 5.4em minmax(0, 1fr); gap: 10px; }
+dt { font-size: 13px; font-weight: 700; color: var(--secondary); padding-top: 2px; }
+dd { margin: 0; font-size: 14.5px; color: var(--gray); line-height: 1.7; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border-top: 1px solid var(--line); padding-top: 16px; }
+.btn { font-family: var(--font); font-size: 14px; font-weight: 700; text-decoration: none; border-radius: 30px; padding: 9px 22px; transition: all .3s ease; }
+.btn.fill { background: var(--accent); color: var(--on-accent); border: 1px solid var(--accent); }
+.btn.line { background: transparent; color: var(--primary); border: 1px solid var(--line); }
+.btn:hover { transform: translateY(-1px); }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pmid { margin-left: auto; font-size: 12.5px; color: var(--gray); font-variant-numeric: tabular-nums; }
+.foot { background: var(--primary); color: #cfd8f3; }
+:root[data-theme="dark"] .foot { background: #070e24; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .foot { background: #070e24; } }
+.foot .inner { padding-block: 26px; font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
+.foot b { color: #fff; font-size: 15px; }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="inner"><span class="logo">KSAIKM</span><span class="logo-sub">한의인공지능학회</span><a class="logo-sub" style="margin-left:auto;border-left:0;text-decoration:none;color:var(--accent-ink);font-weight:700" href="https://ezhani00.github.io/ksaikm-briefing/archive/">지난 브리핑 ›</a></div></div>
+
+<header class="hero"><div class="inner">
+  <div class="eyebrow">Daily Briefing · 2026.11.29</div>
+  <h1>한의학 × 인공지능<br>최신 임상 연구 동향</h1>
+  <p>오늘 새로 수집한 논문 4편의 핵심 결과를 정리했습니다.</p>
+  <div class="stats"><span>신규 수집 <b>4편</b></span></div>
+</div></header>
+
+<section class="section"><div class="inner">
+  <div class="head"><div class="eyebrow">오늘의 대표논문</div><h2>난징중의약대 부속 중서의결합병원 초음파과 등 다기관 연구진이 림프구성 갑상선염(LT)이 동반되어 초음파 판독이 까다로운 갑상선 결절 환자 640명(훈련 411, 외부테스트 162, 전향적 검증 67)을 대상으로 양…</h2></div>
+  <article class="card" style="border-color:var(--accent);border-width:2px">
+    <div class="num">04 · 내분비·초음파 딥러닝AI</div>
+    <p class="en">Ultrasound-based deep learning radiomics with explainable machine learning for predicting benign and malignant thyroid nodules in lymphocytic thyroiditis: a multicenter study</p>
+    <p class="src">Quant Imaging Med Surg (2026.10; 16(10):821)</p>
+    <div class="result"><span class="label">쉬운 요약</span><p>난징중의약대 부속 중서의결합병원 초음파과 등 다기관 연구진이 림프구성 갑상선염(LT)이 동반되어 초음파 판독이 까다로운 갑상선 결절 환자 640명(훈련 411, 외부테스트 162, 전향적 검증 67)을 대상으로 양성·악성 여부를 비침습적으로 감별한 연구입니다. 영류(癭瘤) 및 갑상선 결절 한양방 협진 진료 시 불필요한 침습적 조직검사를 줄이고 추적·수술 의뢰 기준을 정밀화하는 데 유용합니다.</p></div>
+    
+    <div class="links"><a class="btn fill" href="https://pubmed.ncbi.nlm.nih.gov/42861176/" target="_blank" rel="noopener">PubMed 원문</a></div>
+  </article>
+</div></section>
+
+<main class="section"><div class="inner">
+  <div class="head"><div class="eyebrow">Today's Papers</div><h2>금일 신규 수집 논문 4선</h2></div>
+
+  <article class="card">
+    <div class="num">01</div>
+    <h3>사진(四診)·설진 딥러닝AI</h3>
+    <p class="en">TonguExpert: A Deep Learning-Based Algorithm Platform for Fine-Grained Extraction and Classification of Tongue Phenotypes</p>
+    <p class="src">Phenomics (2025.03; 5(2):109-122)</p>
+    <div class="result"><span class="label">주요 성과</span><p>수동 판독 대비 색상 분류 ROC-<mark>AUC 0.89</mark>~0.99, 열문설 0.97, 치흔설 0.88을 달성했으며 외부 데이터셋의 후니태(膩苔) 등 신규 표현형 일반화 성능도 입증했습니…</p></div>
+    <dl><div><dt>핵심 모델</dt><dd>혀 분할과 표현형 추출을 단일 파이프라인으로 통합한 딥러닝 프레임워크를 통해 5대 예측 레이블, 전역 특징 355개, 국소 특징(열문·치흔) 408개를 추출했습니다. 수동 판독 대비 색상 분류 ROC-AUC 0.89~0.99, 열문설 0.97, 치흔설 0.88을 달성했으며 외부 데이터셋의 후니태(膩苔) 등 신규 표현형 일반화 성능도 입증했습니다.</dd></div><div><dt>임상적 의의</dt><dd>베이징중의약대 중의학원·생명과학원 등이 참여해 5,992장의 대규모 설영상을 분석하고 설질·설태 색상, 열문(裂紋), 치흔(齒痕) 등 773개의 세밀한 설진 표현형을 자동 추출하는 무료 공개 플랫폼(TonguExpert)을 구축한 연구입니다. 진료실에서 한의사의 주관적 망진(望診) 편차를 줄이고 구역별(5개 세부 구역) 설진 특징을 정량 기록하는 표준화 도구로 유용합니다.</dd></div></dl>
+    <div class="links"><a class="btn fill" href="https://pubmed.ncbi.nlm.nih.gov/40606562/" target="_blank" rel="noopener">PubMed 원문</a><span class="pmid">PMID 40606562</span></div>
+  </article>
+  <article class="card">
+    <div class="num">02</div>
+    <h3>노인재활·뇌졸중 합병증AI</h3>
+    <p class="en">A predictive model for osteoporosis in frail elderly patients with cerebral infarction: an integrated analysis based on machine learning and care-sensitive indicators</p>
+    <p class="src">Front Endocrinol (Lausanne) (2026.10; 17:1771964)</p>
+    <div class="result"><span class="label">주요 성과</span><p>부트스트랩(1,000회) 내부 검증에서 <mark>AUC 0.955</mark>(<mark>95%</mark> CI: 0.920-0.991), Hosmer-Lemeshow 적합도 P=0.969의 매우 높은 예측 정확도와 임상…</p></div>
+    <dl><div><dt>핵심 모델</dt><dd>LASSO 회귀, XGBoost, 랜덤 포레스트 3가지 머신러닝 알고리즘의 교집합으로 5대 핵심 인자를 선별한 뒤 다변량 로지스틱 회귀 노모그램을 구축했습니다. 부트스트랩(1,000회) 내부 검증에서 AUC 0.955(95% CI: 0.920-0.991), Hosmer-Lemeshow 적합도 P=0.969의 매우 높은 예측 정확도와 임상 순편익을 확인했습니다.</dd></div><div><dt>임상적 의의</dt><dd>난징중의약대 부속 전장중의병원 정형외과·노년과·간호과·신장과 연구진이 노쇠(Frailty)를 동반한 고령 뇌경색 입원 환자 120명(골다공증 41명 vs 비골다공증 79명)을 분석해 골다공증 동반 위험을 예측한 연구입니다. 연령, 틸버그 노쇠 점수(TFI), 노인 영양위험지수(GNRI), 바델 지수, 자가불안척도(SAS) 등 5가지 일상 진료 지표만으로 한방 뇌졸중 재활 입원 환자의 낙상·골절 고위험군을 조기 선별하고 보신건골(補腎健骨) 치료를 연계할 수 있습니다.</dd></div></dl>
+    <div class="links"><a class="btn fill" href="https://pubmed.ncbi.nlm.nih.gov/42959051/" target="_blank" rel="noopener">PubMed 원문</a><span class="pmid">PMID 42959051</span></div>
+  </article>
+  <article class="card">
+    <div class="num">03</div>
+    <h3>한방혈관·당뇨 합병증AI</h3>
+    <p class="en">Development and validation of a machine learning-based model for predicting amputation risk in patients with lower extremity arterial disease and diabetes</p>
+    <p class="src">Front Cardiovasc Med (2026.10; 13:1893875)</p>
+    <div class="result"><span class="label">주요 성과</span><p>최적 모델인 GraBoost가 내부 검증 <mark>AUC 0.860</mark>, 독립 외부 검증 <mark>AUC 0.828</mark>의 안정적인 판별 성능을 달성했습니다.</p></div>
+    <dl><div><dt>핵심 모델</dt><dd>LASSO·랜덤 포레스트·Boruta 알고리즘으로 14개 핵심 인자를 추려낸 뒤 10종 머신러닝과 Fine-Gray 경쟁위험 모델을 구축해 SHAP으로 해석했습니다. 최적 모델인 GraBoost가 내부 검증 AUC 0.860, 독립 외부 검증 AUC 0.828의 안정적인 판별 성능을 달성했습니다.</dd></div><div><dt>임상적 의의</dt><dd>청두중의약대 부속병원 등 4개 의료기관에서 당뇨병과 하지동맥질환(LEAD)이 겹친 환자 1,919명(훈련 967, 내부검증 414, 외부검증 538; 12개월 절단율 14.0%)을 추적 분석한 다기관 연구입니다. 러더퍼드 분류, 당뇨발 궤양, 바델 지수, 피브리노겐(FIB), CRP, 전알부민 등 14개 지표를 웹 계산기에 입력해 한방 당뇨발·탈저(脫疽) 외래에서 사지 절단 고위험군을 조기에 파악하고 집중 혈류 개선 치료를 계획하는 데 기여합니다.</dd></div></dl>
+    <div class="links"><a class="btn fill" href="https://pubmed.ncbi.nlm.nih.gov/42978604/" target="_blank" rel="noopener">PubMed 원문</a><span class="pmid">PMID 42978604</span></div>
+  </article>
+  <article class="card">
+    <div class="num">04</div>
+    <h3>내분비·초음파 딥러닝AI</h3>
+    <p class="en">Ultrasound-based deep learning radiomics with explainable machine learning for predicting benign and malignant thyroid nodules in lymphocytic thyroiditis: a multicenter study</p>
+    <p class="src">Quant Imaging Med Surg (2026.10; 16(10):821)</p>
+    <div class="result"><span class="label">주요 성과</span><p>훈련 <mark>AUC 0.93</mark>, 외부 테스트 <mark>AUC 0.94</mark>, 전향적 검증 코호트 <mark>AUC 0.92</mark>의 일관된 고정밀 감별 성능을 입증했습니다.</p></div>
+    <dl><div><dt>핵심 모델</dt><dd>갑상선 초음파 영상에서 추출한 딥러닝 특징과 수작업 라디오믹스 특징을 LASSO로 정제한 뒤 임상 인자와 결합해 딥러닝 라디오믹스 노모그램(DLRN)을 구축하고 SHAP으로 해석했습니다. 훈련 AUC 0.93, 외부 테스트 AUC 0.94, 전향적 검증 코호트 AUC 0.92의 일관된 고정밀 감별 성능을 입증했습니다.</dd></div><div><dt>임상적 의의</dt><dd>난징중의약대 부속 중서의결합병원 초음파과 등 다기관 연구진이 림프구성 갑상선염(LT)이 동반되어 초음파 판독이 까다로운 갑상선 결절 환자 640명(훈련 411, 외부테스트 162, 전향적 검증 67)을 대상으로 양성·악성 여부를 비침습적으로 감별한 연구입니다. 영류(癭瘤) 및 갑상선 결절 한양방 협진 진료 시 불필요한 침습적 조직검사를 줄이고 추적·수술 의뢰 기준을 정밀화하는 데 유용합니다.</dd></div></dl>
+    <div class="links"><a class="btn fill" href="https://pubmed.ncbi.nlm.nih.gov/42861176/" target="_blank" rel="noopener">PubMed 원문</a><span class="pmid">PMID 42861176</span></div>
+  </article>
+</div></main>
+
+<footer class="foot"><div class="inner"><b>KSAIKM 한의인공지능학회</b><a href="https://ezhani00.github.io/ksaikm-briefing/archive/" style="color:#6ee7b7;text-decoration:none;font-weight:700">지난 브리핑 모두 보기 ›</a><span>Korean Society of AI in Korean Medicine · 본 페이지는 KSAIKM 일일 학술 모니터링 자동화 시스템이 수집한 내용을 정리한 것입니다. 임상적 의의는 브리핑 요약을 쉬운 말로 풀어 쓴 것이므로, 자세한 내용은 원문을 확인해 주세요.</span></div></footer>
+
+</body>
+</html>
