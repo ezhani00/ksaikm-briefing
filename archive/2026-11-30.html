@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:type" content="article">
+<meta property="og:title" content="KSAIKM 일일 학술 브리핑 · 2026.11.30">
+<meta property="og:description" content="오늘의 대표논문 · 저장성중의약대 제3부속병원 등 3개 병원에서 한의 치료를 받은 롱코비드(Long COVID) 환자 1,331명(훈련 1,204명, 테스트 127명)의 증상·한의 변증 점수(TCMSS)·검사 지표를 분석해 치료 효과… (외 3편)">
+
+<meta name="description" content="한의인공지능학회 KSAIKM 일일 학술 브리핑: 한의학 × 인공지능 최신 임상 연구 동향">
+<title>KSAIKM 일일 학술 브리핑</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Layout: ksaikm.kr과 같은 문법. 남색 상단 띠 → 초록 영문 소제목 + 가운데 정렬 제목 → 20px 둥근 흰 카드(번호·제목·영문 부제·설명) → 초록 알약 버튼 */
+:root {
+  --primary: #0A2463;
+  --secondary: #1e3a8a;
+  --accent: #10b981;
+  --accent-ink: #0b7a56;
+  --gray: #64748b;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --line: #e2e8f0;
+  --result-bg: #f0f9f5;
+  --hero-from: #0A2463;
+  --hero-to: #3b2a6b;
+  --on-accent: #ffffff;
+  --font: "Noto Sans KR", Roboto, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --primary: #e4ebff; --secondary: #b6c6f5; --accent: #34d399; --accent-ink: #34d399; --gray: #9aa9c2;
+    --bg: #0a1330; --surface: #101c44; --line: #22305f; --result-bg: #0f2a3a; --hero-from: #0A2463; --hero-to: #2a1f55; --on-accent: #062b1e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --primary: #e4ebff; --secondary: #b6c6f5; --accent: #34d399; --accent-ink: #34d399; --gray: #9aa9c2;
+  --bg: #0a1330; --surface: #101c44; --line: #22305f; --result-bg: #0f2a3a; --hero-from: #0A2463; --hero-to: #2a1f55; --on-accent: #062b1e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--primary); font-family: var(--font); font-size: 16px; line-height: 1.65; word-break: keep-all; overflow-wrap: anywhere; }
+.inner { max-width: 680px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.bar { background: var(--surface); border-bottom: 1px solid var(--line); }
+.bar .inner { padding-block: 14px; display: flex; align-items: baseline; gap: 10px; }
+.logo { font-weight: 700; font-size: 20px; letter-spacing: -.01em; color: var(--primary); }
+.logo-sub { font-size: 12.5px; color: var(--gray); border-left: 1px solid var(--line); padding-left: 10px; }
+.hero { background: linear-gradient(135deg, var(--hero-from), var(--hero-to)); color: #fff; text-align: center; }
+.hero .inner { padding-block: 48px 52px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.hero .eyebrow { color: #6ee7b7; }
+.eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent-ink); }
+.hero h1 { margin: 0; font-size: clamp(26px, 7.2vw, 38px); line-height: 1.35; font-weight: 700; text-wrap: balance; }
+.hero p { margin: 4px 0 0; font-size: 15px; color: #d6defa; max-width: 34em; }
+.stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+.stats span { font-size: 13.5px; border: 1px solid rgba(255,255,255,.45); border-radius: 30px; padding: 5px 14px; color: #fff; }
+.stats b { font-weight: 700; color: #6ee7b7; }
+.section .inner { padding-block: 40px 56px; display: flex; flex-direction: column; gap: 14px; }
+.head { text-align: center; display: flex; flex-direction: column; gap: 4px; padding-bottom: 10px; }
+.head h2 { margin: 0; font-size: 26px; line-height: 1.35; font-weight: 700; color: var(--primary); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 26px 22px 24px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.num { font-size: 13px; font-weight: 700; color: var(--accent-ink); letter-spacing: .5px; }
+.card h3 { margin: -8px 0 0; font-size: 19px; line-height: 1.4; font-weight: 700; color: var(--primary); }
+.en { margin: -6px 0 0; font-size: 13.5px; font-weight: 500; color: var(--gray); line-height: 1.55; }
+.src { margin: -6px 0 0; font-size: 13px; color: var(--gray); }
+.result { background: var(--result-bg); border-radius: 14px; padding: 13px 16px; display: flex; flex-direction: column; gap: 3px; }
+.label { font-size: 12.5px; font-weight: 700; color: var(--accent-ink); letter-spacing: .3px; }
+.result p { margin: 0; font-size: 16px; font-weight: 500; color: var(--primary); }
+mark { background: transparent; color: var(--accent-ink); font-weight: 700; }
+dl { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+dl > div { display: grid; grid-template-columns: 5.4em minmax(0, 1fr); gap: 10px; }
+dt { font-size: 13px; font-weight: 700; color: var(--secondary); padding-top: 2px; }
+dd { margin: 0; font-size: 14.5px; color: var(--gray); line-height: 1.7; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border-top: 1px solid var(--line); padding-top: 16px; }
+.btn { font-family: var(--font); font-size: 14px; font-weight: 700; text-decoration: none; border-radius: 30px; padding: 9px 22px; transition: all .3s ease; }
+.btn.fill { background: var(--accent); color: var(--on-accent); border: 1px solid var(--accent); }
+.btn.line { background: transparent; color: var(--primary); border: 1px solid var(--line); }
+.btn:hover { transform: translateY(-1px); }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pmid { margin-left: auto; font-size: 12.5px; color: var(--gray); font-variant-numeric: tabular-nums; }
+.foot { background: var(--primary); color: #cfd8f3; }
+:root[data-theme="dark"] .foot { background: #070e24; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .foot { background: #070e24; } }
+.foot .inner { padding-block: 26px; font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
+.foot b { color: #fff; font-size: 15px; }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="inner"><span class="logo">KSAIKM</span><span class="logo-sub">한의인공지능학회</span><a class="logo-sub" style="margin-left:auto;border-left:0;text-decoration:none;color:var(--accent-ink);font-weight:700" href="https://ezhani00.github.io/ksaikm-briefing/archive/">지난 브리핑 ›</a></div></div>
+
+<header class="hero"><div class="inner">
+  <div class="eyebrow">Daily Briefing · 2026.11.30</div>
+  <h1>한의학 × 인공지능<br>최신 임상 연구 동향</h1>
+  <p>오늘 새로 수집한 논문 4편의 핵심 결과를 정리했습니다.</p>
+  <div class="stats"><span>신규 수집 <b>4편</b></span></div>
+</div></header>
+
+<section class="section"><div class="inner">
+  <div class="head"><div class="eyebrow">오늘의 대표논문</div><h2>저장성중의약대 제3부속병원 등 3개 병원에서 한의 치료를 받은 롱코비드(Long COVID) 환자 1,331명(훈련 1,204명, 테스트 127명)의 증상·한의 변증 점수(TCMSS)·검사 지표를 분석해 치료 효과…</h2></div>
+  <article class="card" style="border-color:var(--accent);border-width:2px">
+    <div class="num">01 · 호흡기·롱코비드 한방치료AI</div>
+    <p class="en">Explainable machine learning model and nomogram for predicting the efficacy of Traditional Chinese Medicine in treating Long COVID: a retrospective study</p>
+    <p class="src">Front Med (Lausanne) (2025.03; 12:1529993)</p>
+    <div class="result"><span class="label">쉬운 요약</span><p>저장성중의약대 제3부속병원 등 3개 병원에서 한의 치료를 받은 롱코비드(Long COVID) 환자 1,331명(훈련 1,204명, 테스트 127명)의 증상·한의 변증 점수(TCMSS)·검사 지표를 분석해 치료 효과 기대군을 예측한 연구입니다. 흉민(胸悶), 오한(惡寒), 연령, 기저 변증 점수, 삶의 질(SF-36), CRP, 림프구 비율이 핵심 예측 인자로 규명되어 한방 내과 외래에서 롱코비드 환자의 치료 반응성을 사전에 가늠하고 맞춤 처방을 수립하는 데 유용합니다.</p></div>
+    
+    <div class="links"><a class="btn fill" href="https://pubmed.ncbi.nlm.nih.gov/40182854/" target="_blank" rel="noopener">PubMed 원문</a></div>
+  </article>
+</div></section>
+
+<main class="section"><div class="inner">
+  <div class="head"><div class="eyebrow">Today's Papers</div><h2>금일 신규 수집 논문 4선</h2></div>
+
+  <article class="card">
+    <div class="num">01</div>
+    <h3>호흡기·롱코비드 한방치료AI</h3>
+    <p class="en">Explainable machine learning model and nomogram for predicting the efficacy of Traditional Chinese Medicine in treating Long COVID: a retrospective study</p>
+    <p class="src">Front Med (Lausanne) (2025.03; 12:1529993)</p>
+    <div class="result"><span class="label">주요 성과</span><p>XGBoost 모델이 테스트셋 <mark>AUC 0.9059</mark>(F1 점수 0.9027)를 달성했으며, 이를 보조하는 로지스틱 회귀 노모그램은 테스트셋 <mark>AUC 0.9479</mark>(F1 점수 0.938…</p></div>
+    <dl><div><dt>핵심 모델</dt><dd>LASSO 회귀로 핵심 변수를 선별한 뒤 SVM, 랜덤 포레스트, KNN, XGBoost, 신경망 등 5종 알고리즘을 비교하고 SHAP으로 해석했습니다. XGBoost 모델이 테스트셋 AUC 0.9059(F1 점수 0.9027)를 달성했으며, 이를 보조하는 로지스틱 회귀 노모그램은 테스트셋 AUC 0.9479(F1 점수 0.9384)의 높은 예측 성능을 보였습니다.</dd></div><div><dt>임상적 의의</dt><dd>저장성중의약대 제3부속병원 등 3개 병원에서 한의 치료를 받은 롱코비드(Long COVID) 환자 1,331명(훈련 1,204명, 테스트 127명)의 증상·한의 변증 점수(TCMSS)·검사 지표를 분석해 치료 효과 기대군을 예측한 연구입니다. 흉민(胸悶), 오한(惡寒), 연령, 기저 변증 점수, 삶의 질(SF-36), CRP, 림프구 비율이 핵심 예측 인자로 규명되어 한방 내과 외래에서 롱코비드 환자의 치료 반응성을 사전에 가늠하고 맞춤 처방을 수립하는 데 유용합니다.</dd></div></dl>
+    <div class="links"><a class="btn fill" href="https://pubmed.ncbi.nlm.nih.gov/40182854/" target="_blank" rel="noopener">PubMed 원문</a><span class="pmid">PMID 40182854</span></div>
+  </article>
+  <article class="card">
+    <div class="num">02</div>
+    <h3>사진(四診)·초분광 설진AI</h3>
+    <p class="en">Reliability of noninvasive hyperspectral tongue diagnosis for menstrual diseases using machine learning method</p>
+    <p class="src">Sci Rep (2025.02; 15(1):6138)</p>
+    <div class="result"><span class="label">주요 성과</span><p>그중 &#x27;2nd D + S-G + ANN&#x27; 모델이 정확도 <mark>97.29%</mark>, 매크로 정밀도 <mark>96.97%</mark>, 매크로 재현율 <mark>97.03%</mark>, 매크로 F1 점수 0.97의 탁월한 판별력을 입증했…</p></div>
+    <dl><div><dt>핵심 모델</dt><dd>설질 분광 데이터에 2차 미분(2nd D) 및 Savitzky-Golay 평활화(S-G) 전처리를 적용한 뒤 KNN, 랜덤 포레스트, SVM, 인공신경망(ANN)을 비교했습니다. 그중 &#x27;2nd D + S-G + ANN&#x27; 모델이 정확도 97.29%, 매크로 정밀도 96.97%, 매크로 재현율 97.03%, 매크로 F1 점수 0.97의 탁월한 판별력을 입증했습니다.</dd></div><div><dt>임상적 의의</dt><dd>톈진중의약대 지능중의진료기술장비 중점실험실 및 제4부속병원 연구진이 월경병 5종 환자 429명과 정상 월경군 52명(총 481명)의 초분광 설진 영상을 비교한 연구입니다. 월경병 환자군은 정상군에 비해 설질과 설태의 분광 반사율이 유의하게 낮게(P &lt; 0.05) 나타나, 한방부인과 외래에서 혀의 미세한 혈류·순환 변화를 비침습적으로 포착해 월경 이상 고위험군을 신속히 선별하는 객관적 근거가 됩니다.</dd></div></dl>
+    <div class="links"><a class="btn fill" href="https://pubmed.ncbi.nlm.nih.gov/39979510/" target="_blank" rel="noopener">PubMed 원문</a><span class="pmid">PMID 39979510</span></div>
+  </article>
+  <article class="card">
+    <div class="num">03</div>
+    <h3>소화기 종양·설진·체질AI</h3>
+    <p class="en">Construction of machine learning-based models for screening the high-risk patients with gastric precancerous lesions</p>
+    <p class="src">Chin Med (2025.01; 20(1):7)</p>
+    <div class="result"><span class="label">주요 성과</span><p>10종의 머신러닝 알고리즘 중 랜덤 포레스트(RF) 모델이 <mark>85.65%</mark>의 최고 정확도를 기록했으며, 이와 별도로 설진 영상만을 학습한 Swin Transformer 딥러닝 모델도…</p></div>
+    <dl><div><dt>핵심 모델</dt><dd>10종의 머신러닝 알고리즘 중 랜덤 포레스트(RF) 모델이 85.65%의 최고 정확도를 기록했으며, 이와 별도로 설진 영상만을 학습한 Swin Transformer 딥러닝 모델도 검증셋 정확도 73.33% 및 AUC 0.80 이상을 달성해 설진 기반 조기 암 선별 가능성을 입증했습니다.</dd></div><div><dt>임상적 의의</dt><dd>저장성중의약대 제1부속병원과 후난성중의약연구원 부속병원 등 9개 3차 병원에서 2,229명을 모집해 위암 전암병변(PLGC)에서 위암(GC)으로의 진행 위험을 비침습적으로 선별한 연구입니다. 연령, 한의 체질 유형, 설태색, 설색, 후니태, 불규칙 식사, 뜨거운 음식 선호, 불안, 입면 지연 등 10대 핵심 위험 인자를 웹 노모그램(https://www.google.com/url?q=http://yz6677.shinyapps.io/GC67)%25EC%2597%2590&amp;source=gmail&amp;ust=1796083731653000&amp;sa=E 입력해 한방 소화기 외래에서 조기 내시경 의뢰 대상을 정확히 선별할 수 있습니다.</dd></div></dl>
+    <div class="links"><a class="btn fill" href="https://pubmed.ncbi.nlm.nih.gov/39773492/" target="_blank" rel="noopener">PubMed 원문</a><span class="pmid">PMID 39773492</span></div>
+  </article>
+  <article class="card">
+    <div class="num">04</div>
+    <h3>한방부인·생식의학AI</h3>
+    <p class="en">Interpretable machine learning model for predicting MII oocyte retrieved following controlled ovarian stimulation: a retrospective cohort study of 24,976 IVF/ICSI cycles</p>
+    <p class="src">J Assist Reprod Genet (2025.11; 42(11):3839-3851)</p>
+    <div class="result"><span class="label">주요 성과</span><p>LASSO 회귀와 랜덤 포레스트 재귀적 특징 제거(RF-RFE)로 6대 핵심 인자를 선별한 뒤 8종 머신러닝을 비교하고 SHAP으로 해석했습니다.</p></div>
+    <dl><div><dt>핵심 모델</dt><dd>LASSO 회귀와 랜덤 포레스트 재귀적 특징 제거(RF-RFE)로 6대 핵심 인자를 선별한 뒤 8종 머신러닝을 비교하고 SHAP으로 해석했습니다. 다층 퍼셉트론(MLP) 모델이 독립된 외부 검증 데이터셋에서 RMSE 3.675, MAE 2.702, 설명력 R² 0.714로 최고 성능을 기록했습니다.</dd></div><div><dt>임상적 의의</dt><dd>충칭 중의약 계승혁신 프로젝트의 지원을 받아 단일 난임센터의 24,976건 체외수정(IVF/ICSI) 주기를 분석해 과배란 유도 후 성숙(MII) 난자 채취 수를 예측한 대규모 연구입니다. 동난포 수(AFC), 기저 FSH·에스트라디올, 트리거 당일 에스트라디올 및 대형 난포 수, 연령 등 6개 지표를 웹 계산기에 입력해 한방 난임·보조생식 병행 진료 시 난소 반응 기대치를 예측하고 침구·한약 병행 시점을 최적화하는 데 유용합니다.</dd></div></dl>
+    <div class="links"><a class="btn fill" href="https://pubmed.ncbi.nlm.nih.gov/40849551/" target="_blank" rel="noopener">PubMed 원문</a><span class="pmid">PMID 40849551</span></div>
+  </article>
+</div></main>
+
+<footer class="foot"><div class="inner"><b>KSAIKM 한의인공지능학회</b><a href="https://ezhani00.github.io/ksaikm-briefing/archive/" style="color:#6ee7b7;text-decoration:none;font-weight:700">지난 브리핑 모두 보기 ›</a><span>Korean Society of AI in Korean Medicine · 본 페이지는 KSAIKM 일일 학술 모니터링 자동화 시스템이 수집한 내용을 정리한 것입니다. 임상적 의의는 브리핑 요약을 쉬운 말로 풀어 쓴 것이므로, 자세한 내용은 원문을 확인해 주세요.</span></div></footer>
+
+</body>
+</html>
