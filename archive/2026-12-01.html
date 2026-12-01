@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:type" content="article">
+<meta property="og:title" content="KSAIKM 일일 학술 브리핑 · 2026.12.01">
+<meta property="og:description" content="오늘의 대표논문 · 네이멍구중의병원 류마티스과 및 내몽골의과대 중의학원 연구진이 한의학 설진에서 질병의 성질(병성: 한·열·허·실)과 발병 부위(병위: 표·리·장부)를 동시에 다중 분류할 수 있도록 개발한 임상 보조 모델입니다. (외 3편)">
+
+<meta name="description" content="한의인공지능학회 KSAIKM 일일 학술 브리핑: 한의학 × 인공지능 최신 임상 연구 동향">
+<title>KSAIKM 일일 학술 브리핑</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Layout: ksaikm.kr과 같은 문법. 남색 상단 띠 → 초록 영문 소제목 + 가운데 정렬 제목 → 20px 둥근 흰 카드(번호·제목·영문 부제·설명) → 초록 알약 버튼 */
+:root {
+  --primary: #0A2463;
+  --secondary: #1e3a8a;
+  --accent: #10b981;
+  --accent-ink: #0b7a56;
+  --gray: #64748b;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --line: #e2e8f0;
+  --result-bg: #f0f9f5;
+  --hero-from: #0A2463;
+  --hero-to: #3b2a6b;
+  --on-accent: #ffffff;
+  --font: "Noto Sans KR", Roboto, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --primary: #e4ebff; --secondary: #b6c6f5; --accent: #34d399; --accent-ink: #34d399; --gray: #9aa9c2;
+    --bg: #0a1330; --surface: #101c44; --line: #22305f; --result-bg: #0f2a3a; --hero-from: #0A2463; --hero-to: #2a1f55; --on-accent: #062b1e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --primary: #e4ebff; --secondary: #b6c6f5; --accent: #34d399; --accent-ink: #34d399; --gray: #9aa9c2;
+  --bg: #0a1330; --surface: #101c44; --line: #22305f; --result-bg: #0f2a3a; --hero-from: #0A2463; --hero-to: #2a1f55; --on-accent: #062b1e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--primary); font-family: var(--font); font-size: 16px; line-height: 1.65; word-break: keep-all; overflow-wrap: anywhere; }
+.inner { max-width: 680px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.bar { background: var(--surface); border-bottom: 1px solid var(--line); }
+.bar .inner { padding-block: 14px; display: flex; align-items: baseline; gap: 10px; }
+.logo { font-weight: 700; font-size: 20px; letter-spacing: -.01em; color: var(--primary); }
+.logo-sub { font-size: 12.5px; color: var(--gray); border-left: 1px solid var(--line); padding-left: 10px; }
+.hero { background: linear-gradient(135deg, var(--hero-from), var(--hero-to)); color: #fff; text-align: center; }
+.hero .inner { padding-block: 48px 52px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.hero .eyebrow { color: #6ee7b7; }
+.eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent-ink); }
+.hero h1 { margin: 0; font-size: clamp(26px, 7.2vw, 38px); line-height: 1.35; font-weight: 700; text-wrap: balance; }
+.hero p { margin: 4px 0 0; font-size: 15px; color: #d6defa; max-width: 34em; }
+.stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+.stats span { font-size: 13.5px; border: 1px solid rgba(255,255,255,.45); border-radius: 30px; padding: 5px 14px; color: #fff; }
+.stats b { font-weight: 700; color: #6ee7b7; }
+.section .inner { padding-block: 40px 56px; display: flex; flex-direction: column; gap: 14px; }
+.head { text-align: center; display: flex; flex-direction: column; gap: 4px; padding-bottom: 10px; }
+.head h2 { margin: 0; font-size: 26px; line-height: 1.35; font-weight: 700; color: var(--primary); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 26px 22px 24px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.num { font-size: 13px; font-weight: 700; color: var(--accent-ink); letter-spacing: .5px; }
+.card h3 { margin: -8px 0 0; font-size: 19px; line-height: 1.4; font-weight: 700; color: var(--primary); }
+.en { margin: -6px 0 0; font-size: 13.5px; font-weight: 500; color: var(--gray); line-height: 1.55; }
+.src { margin: -6px 0 0; font-size: 13px; color: var(--gray); }
+.result { background: var(--result-bg); border-radius: 14px; padding: 13px 16px; display: flex; flex-direction: column; gap: 3px; }
+.label { font-size: 12.5px; font-weight: 700; color: var(--accent-ink); letter-spacing: .3px; }
+.result p { margin: 0; font-size: 16px; font-weight: 500; color: var(--primary); }
+mark { background: transparent; color: var(--accent-ink); font-weight: 700; }
+dl { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+dl > div { display: grid; grid-template-columns: 5.4em minmax(0, 1fr); gap: 10px; }
+dt { font-size: 13px; font-weight: 700; color: var(--secondary); padding-top: 2px; }
+dd { margin: 0; font-size: 14.5px; color: var(--gray); line-height: 1.7; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border-top: 1px solid var(--line); padding-top: 16px; }
+.btn { font-family: var(--font); font-size: 14px; font-weight: 700; text-decoration: none; border-radius: 30px; padding: 9px 22px; transition: all .3s ease; }
+.btn.fill { background: var(--accent); color: var(--on-accent); border: 1px solid var(--accent); }
+.btn.line { background: transparent; color: var(--primary); border: 1px solid var(--line); }
+.btn:hover { transform: translateY(-1px); }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pmid { margin-left: auto; font-size: 12.5px; color: var(--gray); font-variant-numeric: tabular-nums; }
+.foot { background: var(--primary); color: #cfd8f3; }
+:root[data-theme="dark"] .foot { background: #070e24; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .foot { background: #070e24; } }
+.foot .inner { padding-block: 26px; font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
+.foot b { color: #fff; font-size: 15px; }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="inner"><span class="logo">KSAIKM</span><span class="logo-sub">한의인공지능학회</span><a class="logo-sub" style="margin-left:auto;border-left:0;text-decoration:none;color:var(--accent-ink);font-weight:700" href="https://ezhani00.github.io/ksaikm-briefing/archive/">지난 브리핑 ›</a></div></div>
+
+<header class="hero"><div class="inner">
+  <div class="eyebrow">Daily Briefing · 2026.12.01</div>
+  <h1>한의학 × 인공지능<br>최신 임상 연구 동향</h1>
+  <p>오늘 새로 수집한 논문 4편의 핵심 결과를 정리했습니다.</p>
+  <div class="stats"><span>신규 수집 <b>4편</b></span><span>No. <b>254–257</b></span></div>
+</div></header>
+
+<section class="section"><div class="inner">
+  <div class="head"><div class="eyebrow">오늘의 대표논문</div><h2>네이멍구중의병원 류마티스과 및 내몽골의과대 중의학원 연구진이 한의학 설진에서 질병의 성질(병성: 한·열·허·실)과 발병 부위(병위: 표·리·장부)를 동시에 다중 분류할 수 있도록 개발한 임상 보조 모델입니다.</h2></div>
+  <article class="card" style="border-color:var(--accent);border-width:2px">
+    <div class="num">01 · 사진(四診)·설진 딥러닝AI</div>
+    <p class="en">TongueNet: a multi-modal fusion and multi-label classification model for traditional Chinese Medicine tongue diagnosis</p>
+    <p class="src">Front Physiol (2025.04; 16:1527751)</p>
+    <div class="result"><span class="label">쉬운 요약</span><p>네이멍구중의병원 류마티스과 및 내몽골의과대 중의학원 연구진이 한의학 설진에서 질병의 성질(병성: 한·열·허·실)과 발병 부위(병위: 표·리·장부)를 동시에 다중 분류할 수 있도록 개발한 임상 보조 모델입니다. 3개 공개 설영상 데이터셋에 한의학 전문가의 다중라벨 주석을 결합해, 진료실에서 설진 영상과 임상 텍스트를 함께 분석하는 지능형 망진(望診) 보조 도구로 활용할 수 있습니다.</p></div>
+    
+    <div class="links"><a class="btn fill" href="https://pubmed.ncbi.nlm.nih.gov/40352152/" target="_blank" rel="noopener">PubMed 원문</a></div>
+  </article>
+</div></section>
+
+<main class="section"><div class="inner">
+  <div class="head"><div class="eyebrow">Today's Papers</div><h2>금일 신규 수집 논문 4선</h2></div>
+
+  <article class="card">
+    <div class="num">01</div>
+    <h3>사진(四診)·설진 딥러닝AI</h3>
+    <p class="en">TongueNet: a multi-modal fusion and multi-label classification model for traditional Chinese Medicine tongue diagnosis</p>
+    <p class="src">Front Physiol (2025.04; 16:1527751)</p>
+    <div class="result"><span class="label">주요 성과</span><p>병성 분류 정확도 <mark>89.12%</mark>(<mark>AUC 83%</mark>), 병위 분류 정확도 <mark>86.47%</mark>(<mark>AUC 81%</mark>)를 달성하면서도 32.1M의 경량 파라미터로 높은 효율성을 입증했습니다.</p></div>
+    <dl><div><dt>핵심 모델</dt><dd>설영상과 텍스트 특징을 일관성과 상보성 제약 조건으로 융합하는 계층적 집계망(HAN)과 다중스케일 어텐션(EMA)을 적용하고, 출력단에 콜모고로프-아놀드망(KAN)을 결합했습니다. 병성 분류 정확도 89.12%(AUC 83%), 병위 분류 정확도 86.47%(AUC 81%)를 달성하면서도 32.1M의 경량 파라미터로 높은 효율성을 입증했습니다.</dd></div><div><dt>임상적 의의</dt><dd>네이멍구중의병원 류마티스과 및 내몽골의과대 중의학원 연구진이 한의학 설진에서 질병의 성질(병성: 한·열·허·실)과 발병 부위(병위: 표·리·장부)를 동시에 다중 분류할 수 있도록 개발한 임상 보조 모델입니다. 3개 공개 설영상 데이터셋에 한의학 전문가의 다중라벨 주석을 결합해, 진료실에서 설진 영상과 임상 텍스트를 함께 분석하는 지능형 망진(望診) 보조 도구로 활용할 수 있습니다.</dd></div></dl>
+    <div class="links"><a class="btn fill" href="https://pubmed.ncbi.nlm.nih.gov/40352152/" target="_blank" rel="noopener">PubMed 원문</a><span class="pmid">PMID 40352152</span></div>
+  </article>
+  <article class="card">
+    <div class="num">02</div>
+    <h3>내분비·당뇨 합병증AI</h3>
+    <p class="en">Diabetic peripheral neuropathy detection of type 2 diabetes using machine learning from TCM features: a cross-sectional study</p>
+    <p class="src">BMC Med Inform Decis Mak (2025.02; 25(1):90)</p>
+    <div class="result"><span class="label">주요 성과</span><p>랜덤 포레스트(RF) 모델이 <mark>AUC 0.77</mark>, 정확도 0.767, 재현율 0.874, <mark>F1 0.789</mark>로 최고 종합 성능을 보였고, LightGBM은 0.879의 높은 재현율을 기…</p></div>
+    <dl><div><dt>핵심 모델</dt><dd>5겹 교차검증 LASSO 회귀와 최적 부분집합 선택으로 특징을 추출하고 SMOTE 기법으로 클래스 불균형을 보정한 뒤 4종 머신러닝을 학습시켰습니다. 랜덤 포레스트(RF) 모델이 AUC 0.77, 정확도 0.767, 재현율 0.874, F1 0.789로 최고 종합 성능을 보였고, LightGBM은 0.879의 높은 재현율을 기록했습니다.</dd></div><div><dt>임상적 의의</dt><dd>톈진중의약대 등 연구진이 제2형 당뇨병(T2DM) 환자 4,723명(말초신경병증 DPN 293명 vs 비합병증 4,430명)의 대규모 코호트를 대상으로 TFDA-1 설진기 영상과 한의학 문진 증상을 결합해 신경병증 합병증을 조기 선별한 연구입니다. 연령, 발한(땀), 암홍설(暗紅舌), 황태(黃苔), 불면, 치아 흔들림 등이 핵심 위험 지표로 규명되어 한방 내분비 외래에서 신경전도검사 전 비침습 스크리닝에 유용합니다.</dd></div></dl>
+    <div class="links"><a class="btn fill" href="https://pubmed.ncbi.nlm.nih.gov/39966886/" target="_blank" rel="noopener">PubMed 원문</a><span class="pmid">PMID 39966886</span></div>
+  </article>
+  <article class="card">
+    <div class="num">03</div>
+    <h3>순환기·다기관 한방병원AI</h3>
+    <p class="en">The metabolic-inflammatory axis in chronic heart failure: integrating the NLR and TyG index for recent-onset atrial fibrillation prediction via machine learning and mediation analysis</p>
+    <p class="src">Front Endocrinol (Lausanne) (2026.08; 17:1831904)</p>
+    <div class="result"><span class="label">주요 성과</span><p>9종 머신러닝 알고리즘을 비교 평가한 결과 Extra Trees 모델이 훈련 코호트 <mark>AUC 0.853</mark>, 독립 외부 검증 코호트 <mark>AUC 0.766</mark>으로 가장 우수한 성능을 보였습니다.</p></div>
+    <dl><div><dt>핵심 모델</dt><dd>9종 머신러닝 알고리즘을 비교 평가한 결과 Extra Trees 모델이 훈련 코호트 AUC 0.853, 독립 외부 검증 코호트 AUC 0.766으로 가장 우수한 성능을 보였습니다. SHAP 해석과 매개분석을 통해 대사 스트레스(TyG)와 염증 반응(NLR)이 심방세동 발생에 미치는 직간접 경로를 투명하게 규명했습니다.</dd></div><div><dt>임상적 의의</dt><dd>중국중의과학원 광안문병원, 시위안병원, 산둥중의약대, 지난시중의병원이 공동으로 만성 심부전(CHF) 입원 환자 4,872명과 외부 검증 277명(총 5,149명)을 분석해 최근 발생 심방세동(AF) 위험을 예측한 다기관 연구입니다. 일상 혈액검사로 산출되는 중성지방-혈당 지수(TyG)와 호중구-림프구 비율(NLR)의 비선형 임계 효과(NLR&lt;4.24 구간 급증, TyG&gt;5.91 J자형 상승)를 규명해 한방 순환기 입원 환자의 부정맥 조기 모니터링에 실질적인 근거를 제공합니다.</dd></div></dl>
+    <div class="links"><a class="btn fill" href="https://pubmed.ncbi.nlm.nih.gov/42657346/" target="_blank" rel="noopener">PubMed 원문</a><span class="pmid">PMID 42657346</span></div>
+  </article>
+  <article class="card">
+    <div class="num">04</div>
+    <h3>한방혈관·혈전 예후AI</h3>
+    <p class="en">Machine learning-based model for predicting recanalization in isolated distal deep vein thrombosis and analysis of predictors</p>
+    <p class="src">PLoS One (2026.05; 21(5):e0349110)</p>
+    <div class="result"><span class="label">주요 성과</span><p>5겹 층화 교차검증과 10,000회 부트스트랩으로 6종 머신러닝을 평가한 결과, XGBoost 모델이 독립 테스트셋 <mark>AUC 0.908</mark>(<mark>95%</mark> CI: 0.855-0.952), 정확…</p></div>
+    <dl><div><dt>핵심 모델</dt><dd>5겹 층화 교차검증과 10,000회 부트스트랩으로 6종 머신러닝을 평가한 결과, XGBoost 모델이 독립 테스트셋 AUC 0.908(95% CI: 0.855-0.952), 정확도 0.900, 특이도 0.918, 재현율 0.803, Brier 점수 0.077의 뛰어난 예측 정확도와 보정 성능을 달성했습니다.</dd></div><div><dt>임상적 의의</dt><dd>산둥중의약대 및 부속병원, 쉬저우중의병원이 단독 원위부 심부정맥혈전증(IDDVT) 환자 1,600명(개발 1,280명, 독립 테스트 320명)을 대상으로 혈전 재개통 불량 위험을 예측한 연구입니다. D-dimer 변화율, 유발 요인, 항응고제 사용 여부 및 연령대가 핵심 예측 인자로 확인되어 하지 부종·혈전으로 한양방 협진 치료를 받는 환자의 혈관 회복 경과를 조기에 층화하고 추적 계획을 세우는 데 유용합니다.</dd></div></dl>
+    <div class="links"><a class="btn fill" href="https://pubmed.ncbi.nlm.nih.gov/42102041/" target="_blank" rel="noopener">PubMed 원문</a><span class="pmid">PMID 42102041</span></div>
+  </article>
+</div></main>
+
+<footer class="foot"><div class="inner"><b>KSAIKM 한의인공지능학회</b><a href="https://ezhani00.github.io/ksaikm-briefing/archive/" style="color:#6ee7b7;text-decoration:none;font-weight:700">지난 브리핑 모두 보기 ›</a><span>Korean Society of AI in Korean Medicine · 본 페이지는 KSAIKM 일일 학술 모니터링 자동화 시스템이 수집한 내용을 정리한 것입니다. 임상적 의의는 브리핑 요약을 쉬운 말로 풀어 쓴 것이므로, 자세한 내용은 원문을 확인해 주세요.</span></div></footer>
+
+</body>
+</html>
