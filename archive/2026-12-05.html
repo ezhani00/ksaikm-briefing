@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:type" content="article">
+<meta property="og:title" content="KSAIKM 일일 학술 브리핑 · 2026.12.05">
+<meta property="og:description" content="오늘의 대표논문 · 상하이중의약대와 푸단대 푸둥병원 내분비과 연구진이 제2형 당뇨병(T2DM) 환자 269명을 대상으로 한의학의 망진(안면 색택 및 설진)과 혈액 대사 지표 간의 상관성을 분석한 연구입니다. (외 3편)">
+
+<meta name="description" content="한의인공지능학회 KSAIKM 일일 학술 브리핑: 한의학 × 인공지능 최신 임상 연구 동향">
+<title>KSAIKM 일일 학술 브리핑</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Layout: ksaikm.kr과 같은 문법. 남색 상단 띠 → 초록 영문 소제목 + 가운데 정렬 제목 → 20px 둥근 흰 카드(번호·제목·영문 부제·설명) → 초록 알약 버튼 */
+:root {
+  --primary: #0A2463;
+  --secondary: #1e3a8a;
+  --accent: #10b981;
+  --accent-ink: #0b7a56;
+  --gray: #64748b;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --line: #e2e8f0;
+  --result-bg: #f0f9f5;
+  --hero-from: #0A2463;
+  --hero-to: #3b2a6b;
+  --on-accent: #ffffff;
+  --font: "Noto Sans KR", Roboto, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --primary: #e4ebff; --secondary: #b6c6f5; --accent: #34d399; --accent-ink: #34d399; --gray: #9aa9c2;
+    --bg: #0a1330; --surface: #101c44; --line: #22305f; --result-bg: #0f2a3a; --hero-from: #0A2463; --hero-to: #2a1f55; --on-accent: #062b1e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --primary: #e4ebff; --secondary: #b6c6f5; --accent: #34d399; --accent-ink: #34d399; --gray: #9aa9c2;
+  --bg: #0a1330; --surface: #101c44; --line: #22305f; --result-bg: #0f2a3a; --hero-from: #0A2463; --hero-to: #2a1f55; --on-accent: #062b1e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--primary); font-family: var(--font); font-size: 16px; line-height: 1.65; word-break: keep-all; overflow-wrap: anywhere; }
+.inner { max-width: 680px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.bar { background: var(--surface); border-bottom: 1px solid var(--line); }
+.bar .inner { padding-block: 14px; display: flex; align-items: baseline; gap: 10px; }
+.logo { font-weight: 700; font-size: 20px; letter-spacing: -.01em; color: var(--primary); }
+.logo-sub { font-size: 12.5px; color: var(--gray); border-left: 1px solid var(--line); padding-left: 10px; }
+.hero { background: linear-gradient(135deg, var(--hero-from), var(--hero-to)); color: #fff; text-align: center; }
+.hero .inner { padding-block: 48px 52px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.hero .eyebrow { color: #6ee7b7; }
+.eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent-ink); }
+.hero h1 { margin: 0; font-size: clamp(26px, 7.2vw, 38px); line-height: 1.35; font-weight: 700; text-wrap: balance; }
+.hero p { margin: 4px 0 0; font-size: 15px; color: #d6defa; max-width: 34em; }
+.stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+.stats span { font-size: 13.5px; border: 1px solid rgba(255,255,255,.45); border-radius: 30px; padding: 5px 14px; color: #fff; }
+.stats b { font-weight: 700; color: #6ee7b7; }
+.section .inner { padding-block: 40px 56px; display: flex; flex-direction: column; gap: 14px; }
+.head { text-align: center; display: flex; flex-direction: column; gap: 4px; padding-bottom: 10px; }
+.head h2 { margin: 0; font-size: 26px; line-height: 1.35; font-weight: 700; color: var(--primary); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 26px 22px 24px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.num { font-size: 13px; font-weight: 700; color: var(--accent-ink); letter-spacing: .5px; }
+.card h3 { margin: -8px 0 0; font-size: 19px; line-height: 1.4; font-weight: 700; color: var(--primary); }
+.en { margin: -6px 0 0; font-size: 13.5px; font-weight: 500; color: var(--gray); line-height: 1.55; }
+.src { margin: -6px 0 0; font-size: 13px; color: var(--gray); }
+.result { background: var(--result-bg); border-radius: 14px; padding: 13px 16px; display: flex; flex-direction: column; gap: 3px; }
+.label { font-size: 12.5px; font-weight: 700; color: var(--accent-ink); letter-spacing: .3px; }
+.result p { margin: 0; font-size: 16px; font-weight: 500; color: var(--primary); }
+mark { background: transparent; color: var(--accent-ink); font-weight: 700; }
+dl { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+dl > div { display: grid; grid-template-columns: 5.4em minmax(0, 1fr); gap: 10px; }
+dt { font-size: 13px; font-weight: 700; color: var(--secondary); padding-top: 2px; }
+dd { margin: 0; font-size: 14.5px; color: var(--gray); line-height: 1.7; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border-top: 1px solid var(--line); padding-top: 16px; }
+.btn { font-family: var(--font); font-size: 14px; font-weight: 700; text-decoration: none; border-radius: 30px; padding: 9px 22px; transition: all .3s ease; }
+.btn.fill { background: var(--accent); color: var(--on-accent); border: 1px solid var(--accent); }
+.btn.line { background: transparent; color: var(--primary); border: 1px solid var(--line); }
+.btn:hover { transform: translateY(-1px); }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pmid { margin-left: auto; font-size: 12.5px; color: var(--gray); font-variant-numeric: tabular-nums; }
+.foot { background: var(--primary); color: #cfd8f3; }
+:root[data-theme="dark"] .foot { background: #070e24; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .foot { background: #070e24; } }
+.foot .inner { padding-block: 26px; font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
+.foot b { color: #fff; font-size: 15px; }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="inner"><span class="logo">KSAIKM</span><span class="logo-sub">한의인공지능학회</span><a class="logo-sub" style="margin-left:auto;border-left:0;text-decoration:none;color:var(--accent-ink);font-weight:700" href="https://ezhani00.github.io/ksaikm-briefing/archive/">지난 브리핑 ›</a></div></div>
+
+<header class="hero"><div class="inner">
+  <div class="eyebrow">Daily Briefing · 2026.12.05</div>
+  <h1>한의학 × 인공지능<br>최신 임상 연구 동향</h1>
+  <p>오늘 새로 수집한 논문 4편의 핵심 결과를 정리했습니다.</p>
+  <div class="stats"><span>신규 수집 <b>4편</b></span><span>No. <b>266–269</b></span></div>
+</div></header>
+
+<section class="section"><div class="inner">
+  <div class="head"><div class="eyebrow">오늘의 대표논문</div><h2>상하이중의약대와 푸단대 푸둥병원 내분비과 연구진이 제2형 당뇨병(T2DM) 환자 269명을 대상으로 한의학의 망진(안면 색택 및 설진)과 혈액 대사 지표 간의 상관성을 분석한 연구입니다.</h2></div>
+  <article class="card" style="border-color:var(--accent);border-width:2px">
+    <div class="num">01 · 사진(四診)·내분비 망진AI</div>
+    <p class="en">The Relationship Between Computerized Face and Tongue Image Segmentation and Metabolic Parameters in Patients with Type 2 Diabetes Based on Machine Learning</p>
+    <p class="src">Diabetes Metab Syndr Obes (2024.10; 17:4049-4068)</p>
+    <div class="result"><span class="label">쉬운 요약</span><p>상하이중의약대와 푸단대 푸둥병원 내분비과 연구진이 제2형 당뇨병(T2DM) 환자 269명을 대상으로 한의학의 망진(안면 색택 및 설진)과 혈액 대사 지표 간의 상관성을 분석한 연구입니다. 당화혈색소(HbA1c) 및 주요 혈당·지질 대사 지표가 안면과 혀의 색상·특징 파라미터와 유의하게 연동됨을 입증해, 한방 내분비 외래에서 채혈 전 비침습 망진만으로 당뇨 진행과 혈관 합병증 위험을 가늠하는 데 유용합니다.</p></div>
+    
+    <div class="links"><a class="btn fill" href="https://pubmed.ncbi.nlm.nih.gov/39492959/" target="_blank" rel="noopener">PubMed 원문</a></div>
+  </article>
+</div></section>
+
+<main class="section"><div class="inner">
+  <div class="head"><div class="eyebrow">Today's Papers</div><h2>금일 신규 수집 논문 4선</h2></div>
+
+  <article class="card">
+    <div class="num">01</div>
+    <h3>사진(四診)·내분비 망진AI</h3>
+    <p class="en">The Relationship Between Computerized Face and Tongue Image Segmentation and Metabolic Parameters in Patients with Type 2 Diabetes Based on Machine Learning</p>
+    <p class="src">Diabetes Metab Syndr Obes (2024.10; 17:4049-4068)</p>
+    <div class="result"><span class="label">주요 성과</span><p>인공지능 기반 설·안면 영상 장비(XiMaLife)로 환자의 얼굴과 혀 영역을 자동 분할·추출한 뒤 머신러닝 선형 회귀 및 상관 분석 모델을 적용하여 영상 지표로부터 대사 파라미…</p></div>
+    <dl><div><dt>핵심 모델</dt><dd>인공지능 기반 설·안면 영상 장비(XiMaLife)로 환자의 얼굴과 혀 영역을 자동 분할·추출한 뒤 머신러닝 선형 회귀 및 상관 분석 모델을 적용하여 영상 지표로부터 대사 파라미터를 정량 예측했습니다.</dd></div><div><dt>임상적 의의</dt><dd>상하이중의약대와 푸단대 푸둥병원 내분비과 연구진이 제2형 당뇨병(T2DM) 환자 269명을 대상으로 한의학의 망진(안면 색택 및 설진)과 혈액 대사 지표 간의 상관성을 분석한 연구입니다. 당화혈색소(HbA1c) 및 주요 혈당·지질 대사 지표가 안면과 혀의 색상·특징 파라미터와 유의하게 연동됨을 입증해, 한방 내분비 외래에서 채혈 전 비침습 망진만으로 당뇨 진행과 혈관 합병증 위험을 가늠하는 데 유용합니다.</dd></div></dl>
+    <div class="links"><a class="btn fill" href="https://pubmed.ncbi.nlm.nih.gov/39492959/" target="_blank" rel="noopener">PubMed 원문</a><span class="pmid">PMID 39492959</span></div>
+  </article>
+  <article class="card">
+    <div class="num">02</div>
+    <h3>사진(四診)·뇌졸중 재활AI</h3>
+    <p class="en">Research on multi-label recognition of tongue features in stroke patients based on deep learning</p>
+    <p class="src">Sci Rep (2024.12; 14(1):32144)</p>
+    <div class="result"><span class="label">주요 성과</span><p>영상 자르기 및 데이터 증강을 거친 뒤 한의학 설진 이론상 설질색, 설태색, 설태질감이 상호 연관되어 전신 상태를 반영한다는 점에 착안해 다중라벨 딥러닝(Multi-label D…</p></div>
+    <dl><div><dt>핵심 모델</dt><dd>영상 자르기 및 데이터 증강을 거친 뒤 한의학 설진 이론상 설질색, 설태색, 설태질감이 상호 연관되어 전신 상태를 반영한다는 점에 착안해 다중라벨 딥러닝(Multi-label Deep Learning) 인식 모델을 구축하여 복합 설진 소견을 동시에 정확히 판독했습니다.</dd></div><div><dt>임상적 의의</dt><dd>후난중의약대와 창사시중의병원이 뇌졸중 재활 환자의 설진 특성을 객관화하기 위해 수행한 연구입니다. 뇌졸중 환자는 마비나 연하 기능 저하 등으로 혀의 색깔, 설태의 색과 질감이 복합적으로 변해 임상의의 주관적 판독 편차가 큰데, 이를 딥러닝으로 자동 인식함으로써 한방 재활 입원 환자의 체질·병태 변화를 일관되게 추적하고 조기 맞춤 재활을 설계하는 데 도움을 줍니다.</dd></div></dl>
+    <div class="links"><a class="btn fill" href="https://pubmed.ncbi.nlm.nih.gov/39739087/" target="_blank" rel="noopener">PubMed 원문</a><span class="pmid">PMID 39739087</span></div>
+  </article>
+  <article class="card">
+    <div class="num">03</div>
+    <h3>노인재활·근감소증 AI</h3>
+    <p class="en">Leveraging interpretable machine learning to identify sarcopenia in middle-aged and older adults with intrinsic capacity decline: an analysis of CHARLS data under AWGS 2025</p>
+    <p class="src">BMC Med Inform Decis Mak (2026.06; Online ahead of print)</p>
+    <div class="result"><span class="label">주요 성과</span><p>2단계 특징 선택(LASSO 회귀 12개 후보 → 최종 8개 핵심 인자)을 거쳐 7종의 머신러닝 알고리즘을 비교하고, 판별력(AUC), 보정 곡선 및 결정 곡선 분석(DCA)을 …</p></div>
+    <dl><div><dt>핵심 모델</dt><dd>2단계 특징 선택(LASSO 회귀 12개 후보 → 최종 8개 핵심 인자)을 거쳐 7종의 머신러닝 알고리즘을 비교하고, 판별력(AUC), 보정 곡선 및 결정 곡선 분석(DCA)을 통해 임상 실용성과 해석 가능성을 검증했습니다.</dd></div><div><dt>임상적 의의</dt><dd>산둥중의약대 제1임상의학원·부속병원과 중국중의과학원 광안문병원이 공동으로 CHARLS 코호트 내 내재역량(Intrinsic Capacity)이 저하된 50세 이상 중노년층 6,134명(AWGS 2025 기준 근감소증 663명, 10.81%)을 분석한 대규모 연구입니다. 노쇠 및 기력 저하로 한방 외래를 찾는 고령 환자 중 근감소증 동반 고위험군을 8가지 핵심 지표만으로 조기에 선별해 보익(補益) 한약 및 근력 재활 치료를 연계할 수 있습니다.</dd></div></dl>
+    <div class="links"><a class="btn fill" href="https://pubmed.ncbi.nlm.nih.gov/42237132/" target="_blank" rel="noopener">PubMed 원문</a><span class="pmid">PMID 42237132</span></div>
+  </article>
+  <article class="card">
+    <div class="num">04</div>
+    <h3>한약 안전성·실세계 RWDAI</h3>
+    <p class="en">A machine learning model for predicting abnormal liver function induced by a Chinese herbal medicine preparation (Zhengqing Fengtongning) in patients with rheumatoid arthritis based on real-world study</p>
+    <p class="src">J Integr Med (2025.01; 23(1):25-35)</p>
+    <div class="result"><span class="label">주요 성과</span><p>그중 LightGBM 모델이 전체 정확도 0.96, <mark>AUC 0.98</mark>(정상 ALT 예측 정밀도 0.99·재현율 0.97·<mark>F1 0.98</mark>, 이상 ALT 민감도 0.83)의 매우 높은 …</p></div>
+    <dl><div><dt>핵심 모델</dt><dd>단변량 분석과 순차 전진 선택법으로 변수를 추린 뒤 10종의 머신러닝·딥러닝 모델을 비교했습니다. 그중 LightGBM 모델이 전체 정확도 0.96, AUC 0.98(정상 ALT 예측 정밀도 0.99·재현율 0.97·F1 0.98, 이상 ALT 민감도 0.83)의 매우 높은 예측 신뢰성을 입증했습니다.</dd></div><div><dt>임상적 의의</dt><dd>상하이중의약대 다학제통합의학연구소가 다기관 실세계 코호트(2018~2023년 정청풍통녕 복용 류마티스관절염 환자 1,913명)를 분석해 한약 제제 복용 중 간기능(ALT) 이상 발생 위험을 예측한 연구입니다. 높은 총콜레스테롤·중성지방 수치, TNF-α 억제제·JAK 억제제·MTX·레플루노마이드 병용, 흡연, 고령, 45~65세 여성 등이 위험 인자로 확인되어 한양방 병용 류마티스 진료 시 안전한 처방 모니터링에 직결됩니다.</dd></div></dl>
+    <div class="links"><a class="btn fill" href="https://pubmed.ncbi.nlm.nih.gov/39721810/" target="_blank" rel="noopener">PubMed 원문</a><span class="pmid">PMID 39721810</span></div>
+  </article>
+</div></main>
+
+<footer class="foot"><div class="inner"><b>KSAIKM 한의인공지능학회</b><a href="https://ezhani00.github.io/ksaikm-briefing/archive/" style="color:#6ee7b7;text-decoration:none;font-weight:700">지난 브리핑 모두 보기 ›</a><span>Korean Society of AI in Korean Medicine · 본 페이지는 KSAIKM 일일 학술 모니터링 자동화 시스템이 수집한 내용을 정리한 것입니다. 임상적 의의는 브리핑 요약을 쉬운 말로 풀어 쓴 것이므로, 자세한 내용은 원문을 확인해 주세요.</span></div></footer>
+
+</body>
+</html>
