@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:type" content="article">
+<meta property="og:title" content="KSAIKM 일일 학술 브리핑 · 2026.12.09">
+<meta property="og:description" content="오늘의 대표논문 · 톈진중의약대 제1부속병원과 국가침구임상연구센터 연구진 등이 참여한 연구로, 갑상선 유두암(PTC) 환자의 수술 전 초음파 영상을 정량 분석해 중심 경부 림프절 전이(CCLNM) 위험을 비침습적으로 평가했습니다. (외 3편)">
+
+<meta name="description" content="한의인공지능학회 KSAIKM 일일 학술 브리핑: 한의학 × 인공지능 최신 임상 연구 동향">
+<title>KSAIKM 일일 학술 브리핑</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Layout: ksaikm.kr과 같은 문법. 남색 상단 띠 → 초록 영문 소제목 + 가운데 정렬 제목 → 20px 둥근 흰 카드(번호·제목·영문 부제·설명) → 초록 알약 버튼 */
+:root {
+  --primary: #0A2463;
+  --secondary: #1e3a8a;
+  --accent: #10b981;
+  --accent-ink: #0b7a56;
+  --gray: #64748b;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --line: #e2e8f0;
+  --result-bg: #f0f9f5;
+  --hero-from: #0A2463;
+  --hero-to: #3b2a6b;
+  --on-accent: #ffffff;
+  --font: "Noto Sans KR", Roboto, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --primary: #e4ebff; --secondary: #b6c6f5; --accent: #34d399; --accent-ink: #34d399; --gray: #9aa9c2;
+    --bg: #0a1330; --surface: #101c44; --line: #22305f; --result-bg: #0f2a3a; --hero-from: #0A2463; --hero-to: #2a1f55; --on-accent: #062b1e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --primary: #e4ebff; --secondary: #b6c6f5; --accent: #34d399; --accent-ink: #34d399; --gray: #9aa9c2;
+  --bg: #0a1330; --surface: #101c44; --line: #22305f; --result-bg: #0f2a3a; --hero-from: #0A2463; --hero-to: #2a1f55; --on-accent: #062b1e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--primary); font-family: var(--font); font-size: 16px; line-height: 1.65; word-break: keep-all; overflow-wrap: anywhere; }
+.inner { max-width: 680px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.bar { background: var(--surface); border-bottom: 1px solid var(--line); }
+.bar .inner { padding-block: 14px; display: flex; align-items: baseline; gap: 10px; }
+.logo { font-weight: 700; font-size: 20px; letter-spacing: -.01em; color: var(--primary); }
+.logo-sub { font-size: 12.5px; color: var(--gray); border-left: 1px solid var(--line); padding-left: 10px; }
+.hero { background: linear-gradient(135deg, var(--hero-from), var(--hero-to)); color: #fff; text-align: center; }
+.hero .inner { padding-block: 48px 52px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.hero .eyebrow { color: #6ee7b7; }
+.eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent-ink); }
+.hero h1 { margin: 0; font-size: clamp(26px, 7.2vw, 38px); line-height: 1.35; font-weight: 700; text-wrap: balance; }
+.hero p { margin: 4px 0 0; font-size: 15px; color: #d6defa; max-width: 34em; }
+.stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+.stats span { font-size: 13.5px; border: 1px solid rgba(255,255,255,.45); border-radius: 30px; padding: 5px 14px; color: #fff; }
+.stats b { font-weight: 700; color: #6ee7b7; }
+.section .inner { padding-block: 40px 56px; display: flex; flex-direction: column; gap: 14px; }
+.head { text-align: center; display: flex; flex-direction: column; gap: 4px; padding-bottom: 10px; }
+.head h2 { margin: 0; font-size: 26px; line-height: 1.35; font-weight: 700; color: var(--primary); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 26px 22px 24px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.num { font-size: 13px; font-weight: 700; color: var(--accent-ink); letter-spacing: .5px; }
+.card h3 { margin: -8px 0 0; font-size: 19px; line-height: 1.4; font-weight: 700; color: var(--primary); }
+.en { margin: -6px 0 0; font-size: 13.5px; font-weight: 500; color: var(--gray); line-height: 1.55; }
+.src { margin: -6px 0 0; font-size: 13px; color: var(--gray); }
+.result { background: var(--result-bg); border-radius: 14px; padding: 13px 16px; display: flex; flex-direction: column; gap: 3px; }
+.label { font-size: 12.5px; font-weight: 700; color: var(--accent-ink); letter-spacing: .3px; }
+.result p { margin: 0; font-size: 16px; font-weight: 500; color: var(--primary); }
+mark { background: transparent; color: var(--accent-ink); font-weight: 700; }
+dl { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+dl > div { display: grid; grid-template-columns: 5.4em minmax(0, 1fr); gap: 10px; }
+dt { font-size: 13px; font-weight: 700; color: var(--secondary); padding-top: 2px; }
+dd { margin: 0; font-size: 14.5px; color: var(--gray); line-height: 1.7; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border-top: 1px solid var(--line); padding-top: 16px; }
+.btn { font-family: var(--font); font-size: 14px; font-weight: 700; text-decoration: none; border-radius: 30px; padding: 9px 22px; transition: all .3s ease; }
+.btn.fill { background: var(--accent); color: var(--on-accent); border: 1px solid var(--accent); }
+.btn.line { background: transparent; color: var(--primary); border: 1px solid var(--line); }
+.btn:hover { transform: translateY(-1px); }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pmid { margin-left: auto; font-size: 12.5px; color: var(--gray); font-variant-numeric: tabular-nums; }
+.foot { background: var(--primary); color: #cfd8f3; }
+:root[data-theme="dark"] .foot { background: #070e24; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .foot { background: #070e24; } }
+.foot .inner { padding-block: 26px; font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
+.foot b { color: #fff; font-size: 15px; }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="inner"><span class="logo">KSAIKM</span><span class="logo-sub">한의인공지능학회</span><a class="logo-sub" style="margin-left:auto;border-left:0;text-decoration:none;color:var(--accent-ink);font-weight:700" href="https://ezhani00.github.io/ksaikm-briefing/archive/">지난 브리핑 ›</a></div></div>
+
+<header class="hero"><div class="inner">
+  <div class="eyebrow">Daily Briefing · 2026.12.09</div>
+  <h1>한의학 × 인공지능<br>최신 임상 연구 동향</h1>
+  <p>오늘 새로 수집한 논문 4편의 핵심 결과를 정리했습니다.</p>
+  <div class="stats"><span>신규 수집 <b>4편</b></span></div>
+</div></header>
+
+<section class="section"><div class="inner">
+  <div class="head"><div class="eyebrow">오늘의 대표논문</div><h2>톈진중의약대 제1부속병원과 국가침구임상연구센터 연구진 등이 참여한 연구로, 갑상선 유두암(PTC) 환자의 수술 전 초음파 영상을 정량 분석해 중심 경부 림프절 전이(CCLNM) 위험을 비침습적으로 평가했습니다.</h2></div>
+  <article class="card" style="border-color:var(--accent);border-width:2px">
+    <div class="num">03 · 내분비종양·초음파 AI</div>
+    <p class="en">Ultrasound-based radiomics XGBoost model to assess the risk of central cervical lymph node metastasis in patients with papillary thyroid carcinoma: Individual application of SHAP</p>
+    <p class="src">Front Oncol (2022.08; 12:897596)</p>
+    <div class="result"><span class="label">쉬운 요약</span><p>톈진중의약대 제1부속병원과 국가침구임상연구센터 연구진 등이 참여한 연구로, 갑상선 유두암(PTC) 환자의 수술 전 초음파 영상을 정량 분석해 중심 경부 림프절 전이(CCLNM) 위험을 비침습적으로 평가했습니다. 한방 내분비·영류(癭瘤) 협진 진료 시 초음파 소견만으로 림프절 전이 고위험군을 정밀 감별해 수술 범위 결정 및 술후 한방 관리 계획을 세우는 데 도움을 줍니다.</p></div>
+    
+    <div class="links"><a class="btn fill" href="https://pubmed.ncbi.nlm.nih.gov/36091102/" target="_blank" rel="noopener">PubMed 원문</a></div>
+  </article>
+</div></section>
+
+<main class="section"><div class="inner">
+  <div class="head"><div class="eyebrow">Today's Papers</div><h2>금일 신규 수집 논문 4선</h2></div>
+
+  <article class="card">
+    <div class="num">01</div>
+    <h3>한방신장·정밀재활AI</h3>
+    <p class="en">Development and validation of a machine learning-based return to work predictive model for young and middle-aged maintenance hemodialysis patients</p>
+    <p class="src">Front Public Health (2026.09; 14:1846282)</p>
+    <div class="result"><span class="label">주요 성과</span><p>최적 모델인 랜덤 포레스트가 AUC, 보정 곡선 및 결정 곡선 분석(DCA) 순편익에서 가장 우수한 성능을 입증했습니다.</p></div>
+    <dl><div><dt>핵심 모델</dt><dd>10겹 중첩 교차검증과 그리드 서치로 하이퍼파라미터를 최적화해 로지스틱 회귀, SVM, 랜덤 포레스트(RF), XGBoost, AdaBoost 등 5종 알고리즘을 비교하고 LASSO 변수 선별을 적용했습니다. 최적 모델인 랜덤 포레스트가 AUC, 보정 곡선 및 결정 곡선 분석(DCA) 순편익에서 가장 우수한 성능을 입증했습니다.</dd></div><div><dt>임상적 의의</dt><dd>선전중서의결합병원과 광저우중의약대 제1부속병원 등 8개 3차 병원에서 청장년 유지혈액투석(MHD) 환자 768명(모델링 565명, 외부검증 203명)의 인구학적·심리사회적 지표를 분석해 직장복귀(RTW) 가능성을 예측한 다기관 연구입니다. 한양방 협진 신장 재활 외래에서 사회·직업 복귀 가능성이 낮은 고위험 환자를 조기에 선별하여 기력 회복과 맞춤형 정밀 재활을 연계하는 데 유용합니다.</dd></div></dl>
+    <div class="links"><a class="btn fill" href="https://pubmed.ncbi.nlm.nih.gov/42851519/" target="_blank" rel="noopener">PubMed 원문</a><span class="pmid">PMID 42851519</span></div>
+  </article>
+  <article class="card">
+    <div class="num">02</div>
+    <h3>한방종양·중환자 예후AI</h3>
+    <p class="en">Development and Validation of an Interpretable Machine Learning Model for Early Prognosis Prediction in ICU Patients with Malignant Tumors and Hyperkalemia</p>
+    <p class="src">Medicine (Baltimore) (2024.07; 103(30):e38747)</p>
+    <div class="result"><span class="label">주요 성과</span><p>XGBoost 모델이 훈련셋 정확도 1.000·<mark>AUC 1.000</mark>, 검증셋 정확도 0.734·<mark>AUC 0.733</mark> 및 양호한 보정 성능을 달성했습니다.</p></div>
+    <dl><div><dt>핵심 모델</dt><dd>LASSO 회귀로 예측 변수를 추린 뒤 7종 머신러닝을 비교하고 SHAP 및 LIME 기법으로 해석했습니다. XGBoost 모델이 훈련셋 정확도 1.000·AUC 1.000, 검증셋 정확도 0.734·AUC 0.733 및 양호한 보정 성능을 달성했습니다.</dd></div><div><dt>임상적 의의</dt><dd>베이징중의약대 근거중심중의학센터·둥즈먼병원·제3부속병원과 후베이중의약대 침구골상학원·후베이성중의병원 연구진이 MIMIC-IV v2.2 중환자 코호트에서 악성종양과 고칼륨혈증이 동반된 환자의 원내 사망 위험을 조기 예측한 연구입니다. 소변량, 평균 심박수, 최고 혈중요소질소, 최저 산소포화도, 평균혈압, 총빌리루빈, 호흡수, 최저 pH 등 8대 핵심 지표가 규명되어 한방 종양 협진 중환자의 급성 악화를 조기 모니터링하는 근거가 됩니다.</dd></div></dl>
+    <div class="links"><a class="btn fill" href="https://pubmed.ncbi.nlm.nih.gov/39058887/" target="_blank" rel="noopener">PubMed 원문</a><span class="pmid">PMID 39058887</span></div>
+  </article>
+  <article class="card">
+    <div class="num">03</div>
+    <h3>내분비종양·초음파 AI</h3>
+    <p class="en">Ultrasound-based radiomics XGBoost model to assess the risk of central cervical lymph node metastasis in patients with papillary thyroid carcinoma: Individual application of SHAP</p>
+    <p class="src">Front Oncol (2022.08; 12:897596)</p>
+    <div class="result"><span class="label">주요 성과</span><p>초음파 영상에서 추출한 라디오믹스 특징을 XGBoost 모델에 학습시켜 영상의학과 전문의 판독 대비 AUC를 <mark>44%</mark> 향상시켰으며, 개별 환자 단위의 SHAP 시각화를 적용해 AI…</p></div>
+    <dl><div><dt>핵심 모델</dt><dd>초음파 영상에서 추출한 라디오믹스 특징을 XGBoost 모델에 학습시켜 영상의학과 전문의 판독 대비 AUC를 44% 향상시켰으며, 개별 환자 단위의 SHAP 시각화를 적용해 AI의 판단 근거를 임상의가 직관적으로 확인할 수 있도록 했습니다.</dd></div><div><dt>임상적 의의</dt><dd>톈진중의약대 제1부속병원과 국가침구임상연구센터 연구진 등이 참여한 연구로, 갑상선 유두암(PTC) 환자의 수술 전 초음파 영상을 정량 분석해 중심 경부 림프절 전이(CCLNM) 위험을 비침습적으로 평가했습니다. 한방 내분비·영류(癭瘤) 협진 진료 시 초음파 소견만으로 림프절 전이 고위험군을 정밀 감별해 수술 범위 결정 및 술후 한방 관리 계획을 세우는 데 도움을 줍니다.</dd></div></dl>
+    <div class="links"><a class="btn fill" href="https://pubmed.ncbi.nlm.nih.gov/36091102/" target="_blank" rel="noopener">PubMed 원문</a><span class="pmid">PMID 36091102</span></div>
+  </article>
+  <article class="card">
+    <div class="num">04</div>
+    <h3>사진(四診)·맥진 변이AI</h3>
+    <p class="en">Machine Learning Analyses Revealed Distinct Arterial Pulse Variability According to Side Effects of Pfizer-BioNTech COVID-19 Vaccine (BNT162b2)</p>
+    <p class="src">J Clin Med (2022.10; 11(20):6119)</p>
+    <div class="result"><span class="label">주요 성과</span><p>40개의 조화파 지수(진폭 비율, 위상각 및 변이지수)를 학습한 머신러닝(<mark>AUC 0.67</mark>)과 자체 개발한 맥파 변이 점수 분석(<mark>AUC 0.80</mark>)을 비교했으며, 모호한 데이터 포인…</p></div>
+    <dl><div><dt>핵심 모델</dt><dd>40개의 조화파 지수(진폭 비율, 위상각 및 변이지수)를 학습한 머신러닝(AUC 0.67)과 자체 개발한 맥파 변이 점수 분석(AUC 0.80)을 비교했으며, 모호한 데이터 포인트를 제외할 경우 혈관성 부작용 감별 AUC가 0.94(채택 비율 약 64.1%)까지 향상됨을 입증했습니다.</dd></div><div><dt>임상적 의의</dt><dd>솽허병원에서 BNT162b2 백신을 접종받은 112명(무증상 N군, 심혈관 CV군, 심장 C군, 혈관 V군)을 대상으로 1분간 요골동맥 혈압 맥파(BPW)와 광용적맥파(PPG)를 비침습 측정해 부작용에 따른 혈관 반응 변화를 분석한 연구입니다. 한방 외래에서 예방접종이나 약물 투여 후 발생하는 혈관성 이상반응을 맥진기 파형 변이로 신속하고 객관적으로 포착할 수 있음을 보여줍니다.</dd></div></dl>
+    <div class="links"><a class="btn fill" href="https://pubmed.ncbi.nlm.nih.gov/36294440/" target="_blank" rel="noopener">PubMed 원문</a><span class="pmid">PMID 36294440</span></div>
+  </article>
+</div></main>
+
+<footer class="foot"><div class="inner"><b>KSAIKM 한의인공지능학회</b><a href="https://ezhani00.github.io/ksaikm-briefing/archive/" style="color:#6ee7b7;text-decoration:none;font-weight:700">지난 브리핑 모두 보기 ›</a><span>Korean Society of AI in Korean Medicine · 본 페이지는 KSAIKM 일일 학술 모니터링 자동화 시스템이 수집한 내용을 정리한 것입니다. 임상적 의의는 브리핑 요약을 쉬운 말로 풀어 쓴 것이므로, 자세한 내용은 원문을 확인해 주세요.</span></div></footer>
+
+</body>
+</html>
