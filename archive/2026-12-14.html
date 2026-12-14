@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:type" content="article">
+<meta property="og:title" content="KSAIKM 일일 학술 브리핑 · 2026.12.14">
+<meta property="og:description" content="오늘의 대표논문 · 상하이중의약대학 웨양병원에서 비소세포폐암 기허증 환자 163명, 음허증 환자 174명, 건강한 대조군 185명(총 522명)을 대상으로 지능형 설진기와 맥진기를 통해 사진(四診) 데이터를 수집한 실증 연구입니다. (외 3편)">
+
+<meta name="description" content="한의인공지능학회 KSAIKM 일일 학술 브리핑: 한의학 × 인공지능 최신 임상 연구 동향">
+<title>KSAIKM 일일 학술 브리핑</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Layout: ksaikm.kr과 같은 문법. 남색 상단 띠 → 초록 영문 소제목 + 가운데 정렬 제목 → 20px 둥근 흰 카드(번호·제목·영문 부제·설명) → 초록 알약 버튼 */
+:root {
+  --primary: #0A2463;
+  --secondary: #1e3a8a;
+  --accent: #10b981;
+  --accent-ink: #0b7a56;
+  --gray: #64748b;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --line: #e2e8f0;
+  --result-bg: #f0f9f5;
+  --hero-from: #0A2463;
+  --hero-to: #3b2a6b;
+  --on-accent: #ffffff;
+  --font: "Noto Sans KR", Roboto, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --primary: #e4ebff; --secondary: #b6c6f5; --accent: #34d399; --accent-ink: #34d399; --gray: #9aa9c2;
+    --bg: #0a1330; --surface: #101c44; --line: #22305f; --result-bg: #0f2a3a; --hero-from: #0A2463; --hero-to: #2a1f55; --on-accent: #062b1e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --primary: #e4ebff; --secondary: #b6c6f5; --accent: #34d399; --accent-ink: #34d399; --gray: #9aa9c2;
+  --bg: #0a1330; --surface: #101c44; --line: #22305f; --result-bg: #0f2a3a; --hero-from: #0A2463; --hero-to: #2a1f55; --on-accent: #062b1e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--primary); font-family: var(--font); font-size: 16px; line-height: 1.65; word-break: keep-all; overflow-wrap: anywhere; }
+.inner { max-width: 680px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.bar { background: var(--surface); border-bottom: 1px solid var(--line); }
+.bar .inner { padding-block: 14px; display: flex; align-items: baseline; gap: 10px; }
+.logo { font-weight: 700; font-size: 20px; letter-spacing: -.01em; color: var(--primary); }
+.logo-sub { font-size: 12.5px; color: var(--gray); border-left: 1px solid var(--line); padding-left: 10px; }
+.hero { background: linear-gradient(135deg, var(--hero-from), var(--hero-to)); color: #fff; text-align: center; }
+.hero .inner { padding-block: 48px 52px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.hero .eyebrow { color: #6ee7b7; }
+.eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent-ink); }
+.hero h1 { margin: 0; font-size: clamp(26px, 7.2vw, 38px); line-height: 1.35; font-weight: 700; text-wrap: balance; }
+.hero p { margin: 4px 0 0; font-size: 15px; color: #d6defa; max-width: 34em; }
+.stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+.stats span { font-size: 13.5px; border: 1px solid rgba(255,255,255,.45); border-radius: 30px; padding: 5px 14px; color: #fff; }
+.stats b { font-weight: 700; color: #6ee7b7; }
+.section .inner { padding-block: 40px 56px; display: flex; flex-direction: column; gap: 14px; }
+.head { text-align: center; display: flex; flex-direction: column; gap: 4px; padding-bottom: 10px; }
+.head h2 { margin: 0; font-size: 26px; line-height: 1.35; font-weight: 700; color: var(--primary); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 26px 22px 24px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.num { font-size: 13px; font-weight: 700; color: var(--accent-ink); letter-spacing: .5px; }
+.card h3 { margin: -8px 0 0; font-size: 19px; line-height: 1.4; font-weight: 700; color: var(--primary); }
+.en { margin: -6px 0 0; font-size: 13.5px; font-weight: 500; color: var(--gray); line-height: 1.55; }
+.src { margin: -6px 0 0; font-size: 13px; color: var(--gray); }
+.result { background: var(--result-bg); border-radius: 14px; padding: 13px 16px; display: flex; flex-direction: column; gap: 3px; }
+.label { font-size: 12.5px; font-weight: 700; color: var(--accent-ink); letter-spacing: .3px; }
+.result p { margin: 0; font-size: 16px; font-weight: 500; color: var(--primary); }
+mark { background: transparent; color: var(--accent-ink); font-weight: 700; }
+dl { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+dl > div { display: grid; grid-template-columns: 5.4em minmax(0, 1fr); gap: 10px; }
+dt { font-size: 13px; font-weight: 700; color: var(--secondary); padding-top: 2px; }
+dd { margin: 0; font-size: 14.5px; color: var(--gray); line-height: 1.7; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border-top: 1px solid var(--line); padding-top: 16px; }
+.btn { font-family: var(--font); font-size: 14px; font-weight: 700; text-decoration: none; border-radius: 30px; padding: 9px 22px; transition: all .3s ease; }
+.btn.fill { background: var(--accent); color: var(--on-accent); border: 1px solid var(--accent); }
+.btn.line { background: transparent; color: var(--primary); border: 1px solid var(--line); }
+.btn:hover { transform: translateY(-1px); }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pmid { margin-left: auto; font-size: 12.5px; color: var(--gray); font-variant-numeric: tabular-nums; }
+.foot { background: var(--primary); color: #cfd8f3; }
+:root[data-theme="dark"] .foot { background: #070e24; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .foot { background: #070e24; } }
+.foot .inner { padding-block: 26px; font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
+.foot b { color: #fff; font-size: 15px; }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="inner"><span class="logo">KSAIKM</span><span class="logo-sub">한의인공지능학회</span><a class="logo-sub" style="margin-left:auto;border-left:0;text-decoration:none;color:var(--accent-ink);font-weight:700" href="https://ezhani00.github.io/ksaikm-briefing/archive/">지난 브리핑 ›</a></div></div>
+
+<header class="hero"><div class="inner">
+  <div class="eyebrow">Daily Briefing · 2026.12.14</div>
+  <h1>한의학 × 인공지능<br>최신 임상 연구 동향</h1>
+  <p>오늘 새로 수집한 논문 4편의 핵심 결과를 정리했습니다.</p>
+  <div class="stats"><span>신규 수집 <b>4편</b></span></div>
+</div></header>
+
+<section class="section"><div class="inner">
+  <div class="head"><div class="eyebrow">오늘의 대표논문</div><h2>상하이중의약대학 웨양병원에서 비소세포폐암 기허증 환자 163명, 음허증 환자 174명, 건강한 대조군 185명(총 522명)을 대상으로 지능형 설진기와 맥진기를 통해 사진(四診) 데이터를 수집한 실증 연구입니다.</h2></div>
+  <article class="card" style="border-color:var(--accent);border-width:2px">
+    <div class="num">01 · 종양·설맥변증분류AI</div>
+    <p class="en">A New Method for Syndrome Classification of Non-Small-Cell Lung Cancer Based on Data of Tongue and Pulse with Machine Learning</p>
+    <p class="src">Biomed Res Int (2021.08; 2021:1337558)</p>
+    <div class="result"><span class="label">쉬운 요약</span><p>상하이중의약대학 웨양병원에서 비소세포폐암 기허증 환자 163명, 음허증 환자 174명, 건강한 대조군 185명(총 522명)을 대상으로 지능형 설진기와 맥진기를 통해 사진(四診) 데이터를 수집한 실증 연구입니다. 종양 환자 진료 시 설색·설태 질감 지표와 맥파 시간 지표(t4, t5)의 정량적 차이를 근거로 기허와 음허 변증을 객관적으로 감별하는 데 유용합니다.</p></div>
+    
+    <div class="links"><a class="btn fill" href="https://pubmed.ncbi.nlm.nih.gov/34423031/" target="_blank" rel="noopener">PubMed 원문</a></div>
+  </article>
+</div></section>
+
+<main class="section"><div class="inner">
+  <div class="head"><div class="eyebrow">Today's Papers</div><h2>금일 신규 수집 논문 4선</h2></div>
+
+  <article class="card">
+    <div class="num">01</div>
+    <h3>종양·설맥변증분류AI</h3>
+    <p class="en">A New Method for Syndrome Classification of Non-Small-Cell Lung Cancer Based on Data of Tongue and Pulse with Machine Learning</p>
+    <p class="src">Biomed Res Int (2021.08; 2021:1337558)</p>
+    <div class="result"><span class="label">주요 성과</span><p>그 결과 증상과 설진·맥진 지표를 통합 학습한 신경망 모델이 곡선하면적(AUC) 0.9401, 정확도 <mark>88.06%</mark>로 가장 뛰어난 변증 분류 성능을 보였습니다.</p></div>
+    <dl><div><dt>핵심 모델</dt><dd>랜덤 포레스트, 로지스틱 회귀, 지지벡터머신(SVM), 인공신경망 등 4가지 머신러닝 모델을 설맥 데이터와 증상 데이터 조합별로 비교했습니다. 그 결과 증상과 설진·맥진 지표를 통합 학습한 신경망 모델이 곡선하면적(AUC) 0.9401, 정확도 88.06%로 가장 뛰어난 변증 분류 성능을 보였습니다.</dd></div><div><dt>임상적 의의</dt><dd>상하이중의약대학 웨양병원에서 비소세포폐암 기허증 환자 163명, 음허증 환자 174명, 건강한 대조군 185명(총 522명)을 대상으로 지능형 설진기와 맥진기를 통해 사진(四診) 데이터를 수집한 실증 연구입니다. 종양 환자 진료 시 설색·설태 질감 지표와 맥파 시간 지표(t4, t5)의 정량적 차이를 근거로 기허와 음허 변증을 객관적으로 감별하는 데 유용합니다.</dd></div></dl>
+    <div class="links"><a class="btn fill" href="https://pubmed.ncbi.nlm.nih.gov/34423031/" target="_blank" rel="noopener">PubMed 원문</a><span class="pmid">PMID 34423031</span></div>
+  </article>
+  <article class="card">
+    <div class="num">02</div>
+    <h3>사진(四診)·치흔설딥러닝</h3>
+    <p class="en">Artificial intelligence in tongue diagnosis: Using deep convolutional neural network for recognizing unhealthy tongue with tooth-mark</p>
+    <p class="src">Comput Struct Biotechnol J (2020.04; 18:973-980)</p>
+    <div class="result"><span class="label">주요 성과</span><p>기존 수작업 특징 추출 방식이 <mark>80%</mark> 미만의 정확도에 머물던 한계를 극복하기 위해 34계층 심층 영상 인식 신경망(ResNet34)을 적용했습니다.</p></div>
+    <dl><div><dt>핵심 모델</dt><dd>기존 수작업 특징 추출 방식이 80% 미만의 정확도에 머물던 한계를 극복하기 위해 34계층 심층 영상 인식 신경망(ResNet34)을 적용했습니다. 전체 판별 정확도 90% 이상을 달성했을 뿐만 아니라 학습에 쓰지 않은 다른 촬영 기기와 조명 환경의 설진 사진에서도 높은 일반화 성능을 입증했습니다.</dd></div><div><dt>임상적 의의</dt><dd>베이징중의약대학 연구진이 서로 다른 촬영 장비와 조명 조건에서 수집한 임상 설진 사진 1,548장을 바탕으로 한의학 비허(脾虛) 변증의 핵심 소견인 치흔설(이빨 자국이 난 혀)을 판별한 연구입니다. 진료실마다 다른 카메라나 조명 환경에서도 일관된 치흔설 판독 결과를 제공해 외래 망진 보조에 실질적인 도움을 줍니다.</dd></div></dl>
+    <div class="links"><a class="btn fill" href="https://pubmed.ncbi.nlm.nih.gov/32368332/" target="_blank" rel="noopener">PubMed 원문</a><span class="pmid">PMID 32368332</span></div>
+  </article>
+  <article class="card">
+    <div class="num">03</div>
+    <h3>사진(四診)·경혈임피던스맥진</h3>
+    <p class="en">Traditional Chinese Medicine Pulse Diagnosis on a Smartphone Using Skin Impedance at Acupoints: A Feasibility Study</p>
+    <p class="src">Sensors (Basel) (2020.08; 20(16):4618)</p>
+    <div class="result"><span class="label">주요 성과</span><p>테스트 결과 현맥 환자를 <mark>90%</mark> 이상의 높은 정확도로 예측해, 모바일 생체신호와 딥러닝의 결합이 임상 맥진 보조에 효과적임을 보여주었습니다.</p></div>
+    <dl><div><dt>핵심 모델</dt><dd>경혈 피부 임피던스와 맥파 생체신호를 완전 연결 인공신경망(FCN) 모델에 학습시켜 현맥 보유 여부를 자동 분류했습니다. 테스트 결과 현맥 환자를 90% 이상의 높은 정확도로 예측해, 모바일 생체신호와 딥러닝의 결합이 임상 맥진 보조에 효과적임을 보여주었습니다.</dd></div><div><dt>임상적 의의</dt><dd>경혈 부위의 피부 전기 임피던스와 광용적맥파(PPG)를 스마트폰 기반 환경에서 함께 측정하여 한의학의 대표적인 병리 맥상 중 하나인 현맥(弦脈)을 감별한 타당성 임상 연구입니다. 고가의 대형 맥진 장비가 없는 일반 한의원이나 원격 모니터링 환경에서도 간편하게 맥진 지표를 수집할 수 있는 가능성을 열었습니다.</dd></div></dl>
+    <div class="links"><a class="btn fill" href="https://pubmed.ncbi.nlm.nih.gov/32824477/" target="_blank" rel="noopener">PubMed 원문</a><span class="pmid">PMID 32824477</span></div>
+  </article>
+  <article class="card">
+    <div class="num">04</div>
+    <h3>항문외과·창상치유예측AI</h3>
+    <p class="en">Construction and clinical validation of a machine learning-based risk prediction model for poor wound healing after anorectal surgery</p>
+    <p class="src">Front Surg (2026.09; 13:1829528)</p>
+    <div class="result"><span class="label">주요 성과</span><p>로지스틱 회귀 모델이 내부 검증 <mark>AUC 0.893</mark>, 시계열 외부 검증 <mark>AUC 0.874</mark> 및 가장 낮은 오차(Brier 점수 0.092~0.123)를 기록해 과적합 없이 실제 진료…</p></div>
+    <dl><div><dt>핵심 모델</dt><dd>다변량 회귀로 핵심 변수를 추린 뒤 로지스틱 회귀, 그래디언트 부스팅(GBM), 랜덤 포레스트 모델을 구축해 예측력과 보정력을 비교했습니다. 로지스틱 회귀 모델이 내부 검증 AUC 0.893, 시계열 외부 검증 AUC 0.874 및 가장 낮은 오차(Brier 점수 0.092~0.123)를 기록해 과적합 없이 실제 진료 현장에 가장 안정적으로 적용 가능함을 입증했습니다.</dd></div><div><dt>임상적 의의</dt><dd>후난중의약대학 제2부속병원 항문외과에서 수술을 받은 환자 246명(개발 코호트)과 152명(시계열 외부 검증 코호트)을 대상으로 수술 4주 후 창상 치유 불량 위험을 예측한 연구입니다. 체질량지수(BMI), 당뇨병, 대변 굳기, 수술 전 항문주위 감염 여부가 핵심 위험 인자로 확인되어, 치질·치루 수술 후 한방 좌욕·외용제 및 배변 관리 대상자를 조기에 선별하는 데 유용합니다.</dd></div></dl>
+    <div class="links"><a class="btn fill" href="https://pubmed.ncbi.nlm.nih.gov/42780400/" target="_blank" rel="noopener">PubMed 원문</a><span class="pmid">PMID 42780400</span></div>
+  </article>
+</div></main>
+
+<footer class="foot"><div class="inner"><b>KSAIKM 한의인공지능학회</b><a href="https://ezhani00.github.io/ksaikm-briefing/archive/" style="color:#6ee7b7;text-decoration:none;font-weight:700">지난 브리핑 모두 보기 ›</a><span>Korean Society of AI in Korean Medicine · 본 페이지는 KSAIKM 일일 학술 모니터링 자동화 시스템이 수집한 내용을 정리한 것입니다. 임상적 의의는 브리핑 요약을 쉬운 말로 풀어 쓴 것이므로, 자세한 내용은 원문을 확인해 주세요.</span></div></footer>
+
+</body>
+</html>
