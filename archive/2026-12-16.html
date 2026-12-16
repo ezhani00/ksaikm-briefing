@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:type" content="article">
+<meta property="og:title" content="KSAIKM 일일 학술 브리핑 · 2026.12.16">
+<meta property="og:description" content="오늘의 대표논문 · 실제 임상 현장에서 환자가 호소하는 다양한 증상 표현형을 바탕으로 적합한 한약 본초 조합을 추천하는 임상 의사결정 지원 연구입니다. (외 3편)">
+
+<meta name="description" content="한의인공지능학회 KSAIKM 일일 학술 브리핑: 한의학 × 인공지능 최신 임상 연구 동향">
+<title>KSAIKM 일일 학술 브리핑</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Layout: ksaikm.kr과 같은 문법. 남색 상단 띠 → 초록 영문 소제목 + 가운데 정렬 제목 → 20px 둥근 흰 카드(번호·제목·영문 부제·설명) → 초록 알약 버튼 */
+:root {
+  --primary: #0A2463;
+  --secondary: #1e3a8a;
+  --accent: #10b981;
+  --accent-ink: #0b7a56;
+  --gray: #64748b;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --line: #e2e8f0;
+  --result-bg: #f0f9f5;
+  --hero-from: #0A2463;
+  --hero-to: #3b2a6b;
+  --on-accent: #ffffff;
+  --font: "Noto Sans KR", Roboto, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --primary: #e4ebff; --secondary: #b6c6f5; --accent: #34d399; --accent-ink: #34d399; --gray: #9aa9c2;
+    --bg: #0a1330; --surface: #101c44; --line: #22305f; --result-bg: #0f2a3a; --hero-from: #0A2463; --hero-to: #2a1f55; --on-accent: #062b1e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --primary: #e4ebff; --secondary: #b6c6f5; --accent: #34d399; --accent-ink: #34d399; --gray: #9aa9c2;
+  --bg: #0a1330; --surface: #101c44; --line: #22305f; --result-bg: #0f2a3a; --hero-from: #0A2463; --hero-to: #2a1f55; --on-accent: #062b1e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--primary); font-family: var(--font); font-size: 16px; line-height: 1.65; word-break: keep-all; overflow-wrap: anywhere; }
+.inner { max-width: 680px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.bar { background: var(--surface); border-bottom: 1px solid var(--line); }
+.bar .inner { padding-block: 14px; display: flex; align-items: baseline; gap: 10px; }
+.logo { font-weight: 700; font-size: 20px; letter-spacing: -.01em; color: var(--primary); }
+.logo-sub { font-size: 12.5px; color: var(--gray); border-left: 1px solid var(--line); padding-left: 10px; }
+.hero { background: linear-gradient(135deg, var(--hero-from), var(--hero-to)); color: #fff; text-align: center; }
+.hero .inner { padding-block: 48px 52px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.hero .eyebrow { color: #6ee7b7; }
+.eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent-ink); }
+.hero h1 { margin: 0; font-size: clamp(26px, 7.2vw, 38px); line-height: 1.35; font-weight: 700; text-wrap: balance; }
+.hero p { margin: 4px 0 0; font-size: 15px; color: #d6defa; max-width: 34em; }
+.stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+.stats span { font-size: 13.5px; border: 1px solid rgba(255,255,255,.45); border-radius: 30px; padding: 5px 14px; color: #fff; }
+.stats b { font-weight: 700; color: #6ee7b7; }
+.section .inner { padding-block: 40px 56px; display: flex; flex-direction: column; gap: 14px; }
+.head { text-align: center; display: flex; flex-direction: column; gap: 4px; padding-bottom: 10px; }
+.head h2 { margin: 0; font-size: 26px; line-height: 1.35; font-weight: 700; color: var(--primary); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 26px 22px 24px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.num { font-size: 13px; font-weight: 700; color: var(--accent-ink); letter-spacing: .5px; }
+.card h3 { margin: -8px 0 0; font-size: 19px; line-height: 1.4; font-weight: 700; color: var(--primary); }
+.en { margin: -6px 0 0; font-size: 13.5px; font-weight: 500; color: var(--gray); line-height: 1.55; }
+.src { margin: -6px 0 0; font-size: 13px; color: var(--gray); }
+.result { background: var(--result-bg); border-radius: 14px; padding: 13px 16px; display: flex; flex-direction: column; gap: 3px; }
+.label { font-size: 12.5px; font-weight: 700; color: var(--accent-ink); letter-spacing: .3px; }
+.result p { margin: 0; font-size: 16px; font-weight: 500; color: var(--primary); }
+mark { background: transparent; color: var(--accent-ink); font-weight: 700; }
+dl { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+dl > div { display: grid; grid-template-columns: 5.4em minmax(0, 1fr); gap: 10px; }
+dt { font-size: 13px; font-weight: 700; color: var(--secondary); padding-top: 2px; }
+dd { margin: 0; font-size: 14.5px; color: var(--gray); line-height: 1.7; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border-top: 1px solid var(--line); padding-top: 16px; }
+.btn { font-family: var(--font); font-size: 14px; font-weight: 700; text-decoration: none; border-radius: 30px; padding: 9px 22px; transition: all .3s ease; }
+.btn.fill { background: var(--accent); color: var(--on-accent); border: 1px solid var(--accent); }
+.btn.line { background: transparent; color: var(--primary); border: 1px solid var(--line); }
+.btn:hover { transform: translateY(-1px); }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pmid { margin-left: auto; font-size: 12.5px; color: var(--gray); font-variant-numeric: tabular-nums; }
+.foot { background: var(--primary); color: #cfd8f3; }
+:root[data-theme="dark"] .foot { background: #070e24; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .foot { background: #070e24; } }
+.foot .inner { padding-block: 26px; font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
+.foot b { color: #fff; font-size: 15px; }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="inner"><span class="logo">KSAIKM</span><span class="logo-sub">한의인공지능학회</span><a class="logo-sub" style="margin-left:auto;border-left:0;text-decoration:none;color:var(--accent-ink);font-weight:700" href="https://ezhani00.github.io/ksaikm-briefing/archive/">지난 브리핑 ›</a></div></div>
+
+<header class="hero"><div class="inner">
+  <div class="eyebrow">Daily Briefing · 2026.12.16</div>
+  <h1>한의학 × 인공지능<br>최신 임상 연구 동향</h1>
+  <p>오늘 새로 수집한 논문 4편의 핵심 결과를 정리했습니다.</p>
+  <div class="stats"><span>신규 수집 <b>4편</b></span></div>
+</div></header>
+
+<section class="section"><div class="inner">
+  <div class="head"><div class="eyebrow">오늘의 대표논문</div><h2>실제 임상 현장에서 환자가 호소하는 다양한 증상 표현형을 바탕으로 적합한 한약 본초 조합을 추천하는 임상 의사결정 지원 연구입니다.</h2></div>
+  <article class="card" style="border-color:var(--accent);border-width:2px">
+    <div class="num">04 · 한약처방·딥러닝추천AI</div>
+    <p class="en">TCMPR: TCM Prescription Recommendation Based on Subnetwork Term Mapping and Deep Learning</p>
+    <p class="src">Biomed Res Int (2022.02; 2022:4845726)</p>
+    <div class="result"><span class="label">쉬운 요약</span><p>실제 임상 현장에서 환자가 호소하는 다양한 증상 표현형을 바탕으로 적합한 한약 본초 조합을 추천하는 임상 의사결정 지원 연구입니다. 복합적인 증상을 지닌 만성질환 환자를 진료할 때 한의사가 문진과 변증 결과를 토대로 정밀한 한약 처방을 구성하는 과정을 체계적으로 보조합니다.</p></div>
+    
+    <div class="links"><a class="btn fill" href="https://pubmed.ncbi.nlm.nih.gov/35224094/" target="_blank" rel="noopener">PubMed 원문</a></div>
+  </article>
+</div></section>
+
+<main class="section"><div class="inner">
+  <div class="head"><div class="eyebrow">Today's Papers</div><h2>금일 신규 수집 논문 4선</h2></div>
+
+  <article class="card">
+    <div class="num">01</div>
+    <h3>종양·대장암예후예측AI</h3>
+    <p class="en">Machine learning based prognostic model of Chinese medicine affecting the recurrence and metastasis of I-III stage colorectal cancer: A retrospective study in China</p>
+    <p class="src">Front Oncol (2022.11; 12:1044344)</p>
+    <div class="result"><span class="label">주요 성과</span><p>그 결과 한의 중재 변수를 포함한 XGBoost 모델이 <mark>AUC 0.75</mark> 이상으로 가장 우수한 3년·5년 재발·전이 예측력과 임상적 유용성(결정곡선 분석)을 보였습니다.</p></div>
+    <dl><div><dt>핵심 모델</dt><dd>8개의 양방 임상 예측 인자에 &#x27;한의 치료 시행 여부&#x27;와 &#x27;한의 변증 유형&#x27;을 각각 결합해 로지스틱 회귀, 랜덤 포레스트, XGBoost, 지지벡터머신(SVM) 등 4가지 머신러닝 모델을 100회 반복 검증했습니다. 그 결과 한의 중재 변수를 포함한 XGBoost 모델이 AUC 0.75 이상으로 가장 우수한 3년·5년 재발·전이 예측력과 임상적 유용성(결정곡선 분석)을 보였습니다.</dd></div><div><dt>임상적 의의</dt><dd>중국중의과학원 시위안병원 종양과에서 근치적 절제술을 받은 I~III기 대장암 환자 558명(수술 후 한의 치료 병행군 317명 포함)을 대상으로 3년 및 5년 내 재발·전이 여부를 분석한 후향적 코호트 연구입니다. 기존 양방 예후 모델에 한의 치료 여부와 변증 유형을 함께 반영하여, 수술 후 한방 종양 병행 관리의 임상적 순편익을 객관적으로 제시했습니다.</dd></div></dl>
+    <div class="links"><a class="btn fill" href="https://pubmed.ncbi.nlm.nih.gov/36465374/" target="_blank" rel="noopener">PubMed 원문</a><span class="pmid">PMID 36465374</span></div>
+  </article>
+  <article class="card">
+    <div class="num">02</div>
+    <h3>사진(四診)·혈당설진예측AI</h3>
+    <p class="en">Establishment of noninvasive diabetes risk prediction model based on tongue features and machine learning techniques</p>
+    <p class="src">Int J Med Inform (2021.05; 149:104429)</p>
+    <div class="result"><span class="label">주요 성과</span><p>정량화된 설진 색상·질감 지표를 여러 머신러닝 모델에 결합한 스태킹(Stacking) 앙상블 기법과 설진 사진 전체를 직접 학습하는 심층 신경망(ResNet50)을 비교했습니다.</p></div>
+    <dl><div><dt>핵심 모델</dt><dd>정량화된 설진 색상·질감 지표를 여러 머신러닝 모델에 결합한 스태킹(Stacking) 앙상블 기법과 설진 사진 전체를 직접 학습하는 심층 신경망(ResNet50)을 비교했습니다. 스태킹 모델은 테스트 세트에서 마이크로 평균 AUROC 0.87(고혈당 0.87, 경계성 혈당 0.84)을 기록했고, ResNet50 역시 AUROC 0.84를 달성해 낮은 오진율과 높은 조기 탐지 신뢰도를 입증했습니다.</dd></div><div><dt>임상적 의의</dt><dd>상하이중의약대학 슈광병원 내원자 1,512명의 설진 영상을 수집해 당뇨병뿐만 아니라 당뇨전단계(경계성 혈당) 위험군을 채혈 없이 조기에 선별하고자 한 대규모 임상 연구입니다. 한의원 외래에서 간단한 혀 촬영만으로 대사 이상이 진행 중인 환자를 놓치지 않고 선별해 예방적 한의 중재로 연결하는 데 유용합니다.</dd></div></dl>
+    <div class="links"><a class="btn fill" href="https://pubmed.ncbi.nlm.nih.gov/33647600/" target="_blank" rel="noopener">PubMed 원문</a><span class="pmid">PMID 33647600</span></div>
+  </article>
+  <article class="card">
+    <div class="num">03</div>
+    <h3>사진(四診)·당뇨설진ViT</h3>
+    <p class="en">A multi-step approach for tongue image classification in patients with diabetes</p>
+    <p class="src">Comput Biol Med (2022.10; 149:105935)</p>
+    <div class="result"><span class="label">주요 성과</span><p>연구자가 일일이 설진 특징을 수작업으로 지정하지 않고, K-평균 군집화와 영상 압축·복원 신경망(VQ-VAE)을 거쳐 최신 영상 인식 모델인 비전 트랜스포머(Vision Tran…</p></div>
+    <dl><div><dt>핵심 모델</dt><dd>연구자가 일일이 설진 특징을 수작업으로 지정하지 않고, K-평균 군집화와 영상 압축·복원 신경망(VQ-VAE)을 거쳐 최신 영상 인식 모델인 비전 트랜스포머(Vision Transformer)로 설진 영상을 다단계 학습시켰습니다. 오직 설진 이미지 데이터만으로 당뇨 환자의 설상 분류에서 우수한 판별 성능을 구현했습니다.</dd></div><div><dt>임상적 의의</dt><dd>당뇨병 환자의 설진 영상을 한의사의 주관적 개입 없이 일관되게 분류하여 맞춤 한의 진료와 진단 표준화를 지원하기 위해 수행된 실증 연구입니다. 만성 당뇨 환자 관리 시 설상의 변화를 객관적 데이터로 축적하고 경과를 추적하는 데 실질적인 도움을 줍니다.</dd></div></dl>
+    <div class="links"><a class="btn fill" href="https://pubmed.ncbi.nlm.nih.gov/35986968/" target="_blank" rel="noopener">PubMed 원문</a><span class="pmid">PMID 35986968</span></div>
+  </article>
+  <article class="card">
+    <div class="num">04</div>
+    <h3>한약처방·딥러닝추천AI</h3>
+    <p class="en">TCMPR: TCM Prescription Recommendation Based on Subnetwork Term Mapping and Deep Learning</p>
+    <p class="src">Biomed Res Int (2022.02; 2022:4845726)</p>
+    <div class="result"><span class="label">주요 성과</span><p>실제 임상 처방 데이터와 대조해 상위 추천 정확도(Precision@K), 재현율(Recall@K), F1 점수 지표를 검증함으로써 복합 증상 기반 다중 본초 추천의 신뢰성을 높…</p></div>
+    <dl><div><dt>핵심 모델</dt><dd>증상과 본초 간의 복잡한 연결망을 서브네트워크 용어 매핑 기법으로 구조화한 뒤 딥러닝 모델에 학습시켰습니다. 실제 임상 처방 데이터와 대조해 상위 추천 정확도(Precision@K), 재현율(Recall@K), F1 점수 지표를 검증함으로써 복합 증상 기반 다중 본초 추천의 신뢰성을 높였습니다.</dd></div><div><dt>임상적 의의</dt><dd>실제 임상 현장에서 환자가 호소하는 다양한 증상 표현형을 바탕으로 적합한 한약 본초 조합을 추천하는 임상 의사결정 지원 연구입니다. 복합적인 증상을 지닌 만성질환 환자를 진료할 때 한의사가 문진과 변증 결과를 토대로 정밀한 한약 처방을 구성하는 과정을 체계적으로 보조합니다.</dd></div></dl>
+    <div class="links"><a class="btn fill" href="https://pubmed.ncbi.nlm.nih.gov/35224094/" target="_blank" rel="noopener">PubMed 원문</a><span class="pmid">PMID 35224094</span></div>
+  </article>
+</div></main>
+
+<footer class="foot"><div class="inner"><b>KSAIKM 한의인공지능학회</b><a href="https://ezhani00.github.io/ksaikm-briefing/archive/" style="color:#6ee7b7;text-decoration:none;font-weight:700">지난 브리핑 모두 보기 ›</a><span>Korean Society of AI in Korean Medicine · 본 페이지는 KSAIKM 일일 학술 모니터링 자동화 시스템이 수집한 내용을 정리한 것입니다. 임상적 의의는 브리핑 요약을 쉬운 말로 풀어 쓴 것이므로, 자세한 내용은 원문을 확인해 주세요.</span></div></footer>
+
+</body>
+</html>
