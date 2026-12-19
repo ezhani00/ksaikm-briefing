@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:type" content="article">
+<meta property="og:title" content="KSAIKM 일일 학술 브리핑 · 2026.12.19">
+<meta property="og:description" content="오늘의 대표논문 · 간쑤성 중의병원과 간쑤중의약대학이 공동 수행한 연구로, 바이러스성 폐렴 환자의 한증(寒證)과 열증(熱證) 변증을 현대 임상 혈액검사 및 활력징후 지표와 통합해 감별했습니다. (외 3편)">
+
+<meta name="description" content="한의인공지능학회 KSAIKM 일일 학술 브리핑: 한의학 × 인공지능 최신 임상 연구 동향">
+<title>KSAIKM 일일 학술 브리핑</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Layout: ksaikm.kr과 같은 문법. 남색 상단 띠 → 초록 영문 소제목 + 가운데 정렬 제목 → 20px 둥근 흰 카드(번호·제목·영문 부제·설명) → 초록 알약 버튼 */
+:root {
+  --primary: #0A2463;
+  --secondary: #1e3a8a;
+  --accent: #10b981;
+  --accent-ink: #0b7a56;
+  --gray: #64748b;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --line: #e2e8f0;
+  --result-bg: #f0f9f5;
+  --hero-from: #0A2463;
+  --hero-to: #3b2a6b;
+  --on-accent: #ffffff;
+  --font: "Noto Sans KR", Roboto, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --primary: #e4ebff; --secondary: #b6c6f5; --accent: #34d399; --accent-ink: #34d399; --gray: #9aa9c2;
+    --bg: #0a1330; --surface: #101c44; --line: #22305f; --result-bg: #0f2a3a; --hero-from: #0A2463; --hero-to: #2a1f55; --on-accent: #062b1e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --primary: #e4ebff; --secondary: #b6c6f5; --accent: #34d399; --accent-ink: #34d399; --gray: #9aa9c2;
+  --bg: #0a1330; --surface: #101c44; --line: #22305f; --result-bg: #0f2a3a; --hero-from: #0A2463; --hero-to: #2a1f55; --on-accent: #062b1e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--primary); font-family: var(--font); font-size: 16px; line-height: 1.65; word-break: keep-all; overflow-wrap: anywhere; }
+.inner { max-width: 680px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.bar { background: var(--surface); border-bottom: 1px solid var(--line); }
+.bar .inner { padding-block: 14px; display: flex; align-items: baseline; gap: 10px; }
+.logo { font-weight: 700; font-size: 20px; letter-spacing: -.01em; color: var(--primary); }
+.logo-sub { font-size: 12.5px; color: var(--gray); border-left: 1px solid var(--line); padding-left: 10px; }
+.hero { background: linear-gradient(135deg, var(--hero-from), var(--hero-to)); color: #fff; text-align: center; }
+.hero .inner { padding-block: 48px 52px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.hero .eyebrow { color: #6ee7b7; }
+.eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent-ink); }
+.hero h1 { margin: 0; font-size: clamp(26px, 7.2vw, 38px); line-height: 1.35; font-weight: 700; text-wrap: balance; }
+.hero p { margin: 4px 0 0; font-size: 15px; color: #d6defa; max-width: 34em; }
+.stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+.stats span { font-size: 13.5px; border: 1px solid rgba(255,255,255,.45); border-radius: 30px; padding: 5px 14px; color: #fff; }
+.stats b { font-weight: 700; color: #6ee7b7; }
+.section .inner { padding-block: 40px 56px; display: flex; flex-direction: column; gap: 14px; }
+.head { text-align: center; display: flex; flex-direction: column; gap: 4px; padding-bottom: 10px; }
+.head h2 { margin: 0; font-size: 26px; line-height: 1.35; font-weight: 700; color: var(--primary); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 26px 22px 24px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.num { font-size: 13px; font-weight: 700; color: var(--accent-ink); letter-spacing: .5px; }
+.card h3 { margin: -8px 0 0; font-size: 19px; line-height: 1.4; font-weight: 700; color: var(--primary); }
+.en { margin: -6px 0 0; font-size: 13.5px; font-weight: 500; color: var(--gray); line-height: 1.55; }
+.src { margin: -6px 0 0; font-size: 13px; color: var(--gray); }
+.result { background: var(--result-bg); border-radius: 14px; padding: 13px 16px; display: flex; flex-direction: column; gap: 3px; }
+.label { font-size: 12.5px; font-weight: 700; color: var(--accent-ink); letter-spacing: .3px; }
+.result p { margin: 0; font-size: 16px; font-weight: 500; color: var(--primary); }
+mark { background: transparent; color: var(--accent-ink); font-weight: 700; }
+dl { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+dl > div { display: grid; grid-template-columns: 5.4em minmax(0, 1fr); gap: 10px; }
+dt { font-size: 13px; font-weight: 700; color: var(--secondary); padding-top: 2px; }
+dd { margin: 0; font-size: 14.5px; color: var(--gray); line-height: 1.7; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border-top: 1px solid var(--line); padding-top: 16px; }
+.btn { font-family: var(--font); font-size: 14px; font-weight: 700; text-decoration: none; border-radius: 30px; padding: 9px 22px; transition: all .3s ease; }
+.btn.fill { background: var(--accent); color: var(--on-accent); border: 1px solid var(--accent); }
+.btn.line { background: transparent; color: var(--primary); border: 1px solid var(--line); }
+.btn:hover { transform: translateY(-1px); }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pmid { margin-left: auto; font-size: 12.5px; color: var(--gray); font-variant-numeric: tabular-nums; }
+.foot { background: var(--primary); color: #cfd8f3; }
+:root[data-theme="dark"] .foot { background: #070e24; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .foot { background: #070e24; } }
+.foot .inner { padding-block: 26px; font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
+.foot b { color: #fff; font-size: 15px; }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="inner"><span class="logo">KSAIKM</span><span class="logo-sub">한의인공지능학회</span><a class="logo-sub" style="margin-left:auto;border-left:0;text-decoration:none;color:var(--accent-ink);font-weight:700" href="https://ezhani00.github.io/ksaikm-briefing/archive/">지난 브리핑 ›</a></div></div>
+
+<header class="hero"><div class="inner">
+  <div class="eyebrow">Daily Briefing · 2026.12.19</div>
+  <h1>한의학 × 인공지능<br>최신 임상 연구 동향</h1>
+  <p>오늘 새로 수집한 논문 4편의 핵심 결과를 정리했습니다.</p>
+  <div class="stats"><span>신규 수집 <b>4편</b></span></div>
+</div></header>
+
+<section class="section"><div class="inner">
+  <div class="head"><div class="eyebrow">오늘의 대표논문</div><h2>간쑤성 중의병원과 간쑤중의약대학이 공동 수행한 연구로, 바이러스성 폐렴 환자의 한증(寒證)과 열증(熱證) 변증을 현대 임상 혈액검사 및 활력징후 지표와 통합해 감별했습니다.</h2></div>
+  <article class="card" style="border-color:var(--accent);border-width:2px">
+    <div class="num">01 · 호흡기·한열변증감별AI</div>
+    <p class="en">A Machine Learning Approach to Differentiate Cold and Hot Syndrome in Viral Pneumonia Integrating Traditional Chinese Medicine and Modern Medicine: Machine Learning Model Development and Validation</p>
+    <p class="src">JMIR Med Inform (2025.07; 13:e64725)</p>
+    <div class="result"><span class="label">쉬운 요약</span><p>간쑤성 중의병원과 간쑤중의약대학이 공동 수행한 연구로, 바이러스성 폐렴 환자의 한증(寒證)과 열증(熱證) 변증을 현대 임상 혈액검사 및 활력징후 지표와 통합해 감별했습니다. 급성 호흡기 감염 진료 현장에서 한의사의 주관적 한열 판별을 객관적 혈액 지표로 뒷받침하고 변증 근거를 명확히 하는 데 실질적으로 유용합니다.</p></div>
+    
+    <div class="links"><a class="btn fill" href="https://pubmed.ncbi.nlm.nih.gov/40669043/" target="_blank" rel="noopener">PubMed 원문</a></div>
+  </article>
+</div></section>
+
+<main class="section"><div class="inner">
+  <div class="head"><div class="eyebrow">Today's Papers</div><h2>금일 신규 수집 논문 4선</h2></div>
+
+  <article class="card">
+    <div class="num">01</div>
+    <h3>호흡기·한열변증감별AI</h3>
+    <p class="en">A Machine Learning Approach to Differentiate Cold and Hot Syndrome in Viral Pneumonia Integrating Traditional Chinese Medicine and Modern Medicine: Machine Learning Model Development and Validation</p>
+    <p class="src">JMIR Med Inform (2025.07; 13:e64725)</p>
+    <div class="result"><span class="label">주요 성과</span><p>내부 검증 <mark>AUC 0.7645</mark>, 외부 검증 <mark>AUC 0.8428</mark>을 달성했으며, 체온(P=0.02), 적혈구분포폭(RDW-SD, P&lt;0.001), 호중구 비율(P=0.01), 총콜레…</p></div>
+    <dl><div><dt>핵심 모델</dt><dd>환자의 한열 변증 데이터와 현대 의학 검사 결과를 머신러닝 모델에 학습시킨 뒤 독립된 외부 환자군으로 일반화 성능을 검증했습니다. 내부 검증 AUC 0.7645, 외부 검증 AUC 0.8428을 달성했으며, 체온(P=0.02), 적혈구분포폭(RDW-SD, P&lt;0.001), 호중구 비율(P=0.01), 총콜레스테롤(P=0.003), 혈소판용적률(P&lt;0.001), 연령(P&lt;0.001)에서 한·열증 간 뚜렷한 통계적 차이를 확인했습니다.</dd></div><div><dt>임상적 의의</dt><dd>간쑤성 중의병원과 간쑤중의약대학이 공동 수행한 연구로, 바이러스성 폐렴 환자의 한증(寒證)과 열증(熱證) 변증을 현대 임상 혈액검사 및 활력징후 지표와 통합해 감별했습니다. 급성 호흡기 감염 진료 현장에서 한의사의 주관적 한열 판별을 객관적 혈액 지표로 뒷받침하고 변증 근거를 명확히 하는 데 실질적으로 유용합니다.</dd></div></dl>
+    <div class="links"><a class="btn fill" href="https://pubmed.ncbi.nlm.nih.gov/40669043/" target="_blank" rel="noopener">PubMed 원문</a><span class="pmid">PMID 40669043</span></div>
+  </article>
+  <article class="card">
+    <div class="num">02</div>
+    <h3>뇌신경·두침인지개선AI</h3>
+    <p class="en">A machine learning model for predicting cognitive improvement after scalp cluster needling therapy in patients with post-stroke mild cognitive impairment</p>
+    <p class="src">Front Neurol (2026.10; 17:1884682)</p>
+    <div class="result"><span class="label">주요 성과</span><p>환자별 임상 특성을 머신러닝 분류·예측 모델에 학습시켜 두침 치료 이후의 인지 기능 호전 여부를 판별했습니다.</p></div>
+    <dl><div><dt>핵심 모델</dt><dd>환자별 임상 특성을 머신러닝 분류·예측 모델에 학습시켜 두침 치료 이후의 인지 기능 호전 여부를 판별했습니다. 이를 통해 치료 반응에 따른 환자 층화와 개별화된 임상 평가를 지원하는 예비 근거를 제시했으며, 향후 독립 코호트 기반의 외부 검증을 통한 임상 확장 가능성을 보여주었습니다.</dd></div><div><dt>임상적 의의</dt><dd>허난중의약대학 제2부속병원 등 다기관에서 뇌졸중 후 경도인지장애(PSCI) 환자에게 장기간 유침을 동반한 두침 총자법(Scalp Cluster Needling)을 적용한 후향적 임상 연구입니다. 중풍 재활 병동에서 인지 기능 회복 가능성이 높은 환자군을 사전에 파악해 맞춤형 침구 재활 계획을 세우는 데 도움이 됩니다.</dd></div></dl>
+    <div class="links"><a class="btn fill" href="https://pubmed.ncbi.nlm.nih.gov/42920443/" target="_blank" rel="noopener">PubMed 원문</a><span class="pmid">PMID 42920443</span></div>
+  </article>
+  <article class="card">
+    <div class="num">03</div>
+    <h3>종양·폐암설진혈액AI</h3>
+    <p class="en">A preliminary study of a machine-learning prediction model for lung cancer diagnosis based on routine blood indicators and traditional chinese medicine diagnostic parameters</p>
+    <p class="src">Front Pharmacol (2026.09; 17:1916858)</p>
+    <div class="result"><span class="label">주요 성과</span><p>한의 진단 파라미터와 의생명 혈액 변수를 하나의 다중모달 머신러닝 모델에 통합 학습시켰습니다.</p></div>
+    <dl><div><dt>핵심 모델</dt><dd>한의 진단 파라미터와 의생명 혈액 변수를 하나의 다중모달 머신러닝 모델에 통합 학습시켰습니다. 단일 지표보다 두 영역의 정보를 결합할 때 상호 보완적인 진단 가치가 높아짐을 확인했으며, 실제 진료실 적용을 위한 전향적 다기관 검증의 필요성을 함께 제시했습니다.</dd></div><div><dt>임상적 의의</dt><dd>상하이중의약대학 롱화병원 종양내과와 암연구소 연구진이 일반 혈액검사 수치와 한의 설진 등 진단 지표를 결합해 폐암 진단 가능성을 탐색한 임상 예비 연구입니다. 외래에서 흔히 확보할 수 있는 기본 혈액검사와 비침습적 한의 사진(四診) 정보를 함께 활용해 폐암 위험군 선별을 보조하는 데 의의가 있습니다.</dd></div></dl>
+    <div class="links"><a class="btn fill" href="https://pubmed.ncbi.nlm.nih.gov/42839990/" target="_blank" rel="noopener">PubMed 원문</a><span class="pmid">PMID 42839990</span></div>
+  </article>
+  <article class="card">
+    <div class="num">04</div>
+    <h3>종양·위암전향설진AI</h3>
+    <p class="en">Development of a tongue image-based machine learning tool for the diagnosis of gastric cancer: a prospective multicentre clinical cohort study</p>
+    <p class="src">eClinicalMedicine (2023.02; 57:101834)</p>
+    <div class="result"><span class="label">주요 성과</span><p>여러 기관에서 전향적으로 수집된 표준 설진 사진을 기반으로 머신러닝 위암 판별 도구를 개발했습니다.</p></div>
+    <dl><div><dt>핵심 모델</dt><dd>여러 기관에서 전향적으로 수집된 표준 설진 사진을 기반으로 머신러닝 위암 판별 도구를 개발했습니다. 대규모 다기관 임상 코호트 설계를 통해 단일 기관 연구의 편향 한계를 줄이고, 소화기 종양 보조 진단 영역에서 설진 AI의 객관적 검증 틀을 마련했습니다.</dd></div><div><dt>임상적 의의</dt><dd>저장성 암병원, 저장중의약대학 제1부속병원, 상하이교통대 런지병원 등 다수의 상급 병원이 공동으로 참여한 전향적 다기관 임상 코호트 연구입니다. 내시경 등 침습적 검사 이전에 한의학의 비침습적 설진 영상을 활용해 위암 고위험군을 선별할 수 있는 높은 임상적 활용도를 탐구했습니다.</dd></div></dl>
+    <div class="links"><a class="btn fill" href="https://pubmed.ncbi.nlm.nih.gov/36825238/" target="_blank" rel="noopener">PubMed 원문</a><span class="pmid">PMID 36825238</span></div>
+  </article>
+</div></main>
+
+<footer class="foot"><div class="inner"><b>KSAIKM 한의인공지능학회</b><a href="https://ezhani00.github.io/ksaikm-briefing/archive/" style="color:#6ee7b7;text-decoration:none;font-weight:700">지난 브리핑 모두 보기 ›</a><span>Korean Society of AI in Korean Medicine · 본 페이지는 KSAIKM 일일 학술 모니터링 자동화 시스템이 수집한 내용을 정리한 것입니다. 임상적 의의는 브리핑 요약을 쉬운 말로 풀어 쓴 것이므로, 자세한 내용은 원문을 확인해 주세요.</span></div></footer>
+
+</body>
+</html>
